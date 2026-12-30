@@ -10,7 +10,12 @@ import { formatCurrency } from '@/lib/format';
 export function ManifestTable({ shipment }: { shipment: Shipment }) {
   return (
     <TableContainer>
-      <Table size="small" aria-label={`Items in ${shipment.trackingId}`}>
+      <Table
+        size="small"
+        aria-label={`Items in ${shipment.trackingId}`}
+        // No outer padding, so the text lines up with the content around the table.
+        sx={{ '& tr > :first-of-type': { pl: 0 }, '& tr > :last-of-type': { pr: 0 } }}
+      >
         <TableHead>
           <TableRow>
             <TableCell>Item</TableCell>

@@ -151,16 +151,17 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
                 left: 0,
                 width: '100cqw',
                 maxWidth: 760,
-                px: { xs: 2, sm: 6 },
-                pt: 0.5,
-                pb: 2.5,
+                // Lines up with the tracking ID above.
+                pl: 5.5,
+                pr: 2,
+                py: 2,
               }}
             >
-              <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
+              <Typography variant="body2" color="textSecondary" sx={{ mb: 1.5 }}>
                 {formatAddress(address)}
               </Typography>
               {driverNote && (
-                <Alert severity="error" sx={{ mb: 1 }}>
+                <Alert severity="error" sx={{ mb: 1.5 }}>
                   Failed: {driverNote}
                 </Alert>
               )}
