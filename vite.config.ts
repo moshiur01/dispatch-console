@@ -5,7 +5,11 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': fileURLToPath(new URL('.', import.meta.url)) },
+    // The first match wins, so "@/app" must come before "@".
+    alias: {
+      '@/app': fileURLToPath(new URL('./app', import.meta.url)),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
   },
-  test: { environment: 'happy-dom', include: ['{app,components,lib,store}/**/*.test.{ts,tsx}'] },
+  test: { environment: 'happy-dom', include: ['{app,src}/**/*.test.{ts,tsx}'] },
 });

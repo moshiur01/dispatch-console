@@ -62,15 +62,18 @@ React 19, TypeScript, Vite, Material UI, Redux Toolkit, React Router, Firebase A
 ## Structure
 
 ```
-app/          Routes: login, workspace and admin pages, layout, router, providers
-components/   UI, grouped by page, with shared parts in components/shared
-data/         Fixed values: demo accounts, statuses, priorities
-hooks/        Typed Redux hooks, seeding, drag sensors
-interface/    TypeScript types
-lib/          Firebase, DummyJSON, formatting, drag calculations, theme
-scripts/      Demo user setup
-store/        Redux slices, selectors, seeding thunk, persistence
+app/            Routes: login, workspace and admin pages, layout, router, providers
+scripts/        Demo user setup
+src/
+  components/   UI, grouped by page, with shared parts in components/shared
+  data/         Fixed values: demo accounts, statuses, priorities
+  hooks/        Typed Redux hooks, seeding, drag sensors
+  interface/    TypeScript types
+  lib/          Firebase, DummyJSON, formatting, drag calculations, theme
+  store/        Redux slices, selectors, seeding thunk, persistence
 ```
+
+`@/` points to `src/`, and `@/app/` points to `app/`.
 
 ## How it works
 

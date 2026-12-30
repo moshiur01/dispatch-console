@@ -9,7 +9,7 @@
     "skipLibCheck": true,
 
     "strict": true,
-    "paths": { "@/*": ["./*"] },
+    "paths": { "@/app/*": ["./app/*"], "@/*": ["./src/*"] },
 
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -25,5 +25,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["app", "components", "data", "hooks", "interface", "lib", "store"]
+  "include": ["app", "src"]
 }
