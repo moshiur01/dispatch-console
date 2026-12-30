@@ -31,7 +31,6 @@ export const createPersistedStore = () => {
     saveShipments(shipments);
   });
 
-  // The browser fires "storage" only in the other tabs, never in the one that saved.
   window.addEventListener('storage', (event) => {
     if (event.key !== STORAGE_KEY) return;
     const incoming = parseShipments(event.newValue);

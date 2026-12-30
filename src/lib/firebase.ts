@@ -8,11 +8,6 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-/**
- * Null until the .env file is filled in.
- * Session persistence keeps the login per tab: it survives a refresh, and lets the admin
- * and the driver be signed in side by side in two tabs.
- */
 export const auth: Auth | null = firebaseConfig.apiKey
   ? initializeAuth(initializeApp(firebaseConfig), { persistence: browserSessionPersistence })
   : null;

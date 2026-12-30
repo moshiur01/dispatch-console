@@ -20,7 +20,6 @@ export const useShipmentActions = () => {
     return {
       assign(trackingId: string, position?: number) {
         dispatch(shipmentAssigned({ trackingId, driverId: DEMO_DRIVER.id, position }));
-        // "action: undefined" removes an Undo button left by the previous toast.
         toast.success(`${trackingId} assigned to the driver`, {
           id: trackingId,
           action: undefined,

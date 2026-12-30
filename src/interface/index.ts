@@ -22,7 +22,6 @@ export interface ManifestItem {
   title: string;
   quantity: number;
   unitPrice: number;
-  /** Line total after discount, so the lines add up to the COD amount. */
   subtotal: number;
 }
 
@@ -32,7 +31,6 @@ export interface Shipment {
   items: ManifestItem[];
   codAmount: number;
   assignedDriverId: string | null;
-  /** 1-based position in the driver's route. 0 while unassigned. */
   routeOrder: number;
   status: ShipmentStatus;
   priority: ShipmentPriority;

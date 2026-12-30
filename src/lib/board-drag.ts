@@ -27,7 +27,6 @@ export const detectBoardCollision: CollisionDetection = (args) => {
   const columns = args.droppableContainers.filter(({ id }) => id === POOL_ID || id === QUEUE_ID);
   const columnArgs = { ...args, droppableContainers: columns };
   const underPointer = pointerWithin(columnArgs);
-  // Keyboard drags have no pointer, so compare the card's own area.
   const [column] = underPointer.length > 0 ? underPointer : rectIntersection(columnArgs);
   if (column?.id !== QUEUE_ID) return column ? [column] : [];
 

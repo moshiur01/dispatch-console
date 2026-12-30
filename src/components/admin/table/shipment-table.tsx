@@ -15,7 +15,6 @@ import { TableToolbar } from './table-toolbar';
 
 export const ShipmentTable = () => {
   const dispatch = useAppDispatch();
-  // The table may follow a moment later, so a card dropped on the board lands without a delay.
   const shipments = useDeferredValue(useAppSelector(selectFilteredShipments));
   const total = useAppSelector(selectAllShipments).length;
 

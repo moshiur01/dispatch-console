@@ -1,7 +1,3 @@
-/**
- * Creates the two demo users in your Firebase project and saves the driver's UID in .env.
- * Safe to run again: existing users are only looked up.
- */
 import { readFile, writeFile } from 'node:fs/promises';
 
 const { VITE_FIREBASE_API_KEY, VITE_DEMO_ADMIN_PASSWORD, VITE_DEMO_DRIVER_PASSWORD } = process.env;

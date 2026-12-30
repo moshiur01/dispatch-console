@@ -36,7 +36,6 @@ export const QueueCard = memo((props: QueueCardProps) => {
     id: trackingId,
     disabled: { draggable: isDelivered },
     transition: sortTransition,
-    // The cards already moved aside during the drag, so the drop must not move them again.
     animateLayoutChanges: () => false,
   });
 

@@ -36,7 +36,6 @@ import { BoardColumn } from './board-column';
 import { PoolCard } from './pool-card';
 import { QueueCard } from './queue-card';
 
-/** dnd-kit has no cancel function, but it always cancels a drag on Escape. */
 const cancelDrag = () => document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape' }));
 
 export const DispatchBoard = () => {
@@ -55,7 +54,6 @@ export const DispatchBoard = () => {
   const poolIndex = poolIds.indexOf(activeId ?? '');
   const queueIndex = queueIds.indexOf(activeId ?? '');
   const activeShipment = pool[poolIndex] ?? queue[queueIndex];
-  // Only while dragging. After the drop the new layout must apply at once, without a second move.
   const cardTransition = activeId ? shiftTransition : undefined;
 
   const getSlot = (column: DropPreview['column']) =>
@@ -66,7 +64,6 @@ export const DispatchBoard = () => {
   const handleDragMove = (event: DragMoveEvent) => {
     const next = getDropPreview(event, poolIds, queueIds);
     setDrag((current) => {
-      // dnd-kit can send one more move after the drop. It must not open the space again.
       if (!current) return null;
       const { preview } = current;
       const isSame = preview?.column === next?.column && preview?.position === next?.position;

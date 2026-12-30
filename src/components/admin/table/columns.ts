@@ -13,7 +13,6 @@ export const COLUMNS = [
 
 export const TABLE_WIDTH = COLUMNS.reduce((total, { width }) => total + width, 0);
 
-/** Fixed columns need a solid background, or the scrolling cells show through. */
 export const PINNED_LEFT = {
   position: 'sticky',
   left: 0,

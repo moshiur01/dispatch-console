@@ -16,7 +16,6 @@ export const seedShipments = createAsyncThunk<
     return buildShipments(users, carts, DEMO_DRIVER.id);
   },
   {
-    // Seeding again would overwrite saved work.
     condition: (_, { getState }) => {
       const { ids, seedStatus } = getState().shipments;
       return ids.length === 0 && seedStatus !== 'loading';
