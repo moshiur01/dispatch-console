@@ -1,5 +1,7 @@
+import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
@@ -19,16 +21,28 @@ export function TableToolbar() {
     <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
       <TextField
         size="small"
-        type="search"
-        label="Search tracking ID or recipient"
+        placeholder="Search tracking ID or recipient"
         value={search}
         onChange={(event) => dispatch(filtersChanged({ search: event.target.value }))}
         sx={{ flex: { xs: '1 1 100%', md: '1 1 280px' }, maxWidth: { md: 400 } }}
         slotProps={{
+          htmlInput: { 'aria-label': 'Search tracking ID or recipient' },
           input: {
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon fontSize="small" />
+              </InputAdornment>
+            ),
+            endAdornment: search && (
+              <InputAdornment position="end">
+                <IconButton
+                  size="small"
+                  edge="end"
+                  aria-label="Clear search"
+                  onClick={() => dispatch(filtersChanged({ search: '' }))}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
               </InputAdornment>
             ),
           },

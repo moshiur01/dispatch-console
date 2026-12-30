@@ -7,15 +7,22 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import { DragHandle } from '@/components/shared/drag-handle';
 import { StatusChip } from '@/components/shared/shipment/status-chip';
+import { useDragMotion } from '@/hooks/use-drag-motion';
 import type { Shipment } from '@/interface';
 import { BoardCard } from './board-card';
 
 interface QueueCardProps {
   shipment: Shipment;
+  shift: number;
+  shiftTransition?: string;
+  /** The card is over the other column, so its old place closes. */
+  isLeaving: boolean;
   onUnassign: (trackingId: string) => void;
 }
 
-export const QueueCard = memo(function QueueCard({ shipment, onUnassign }: QueueCardProps) {
+export const QueueCard = memo(function QueueCard(props: QueueCardProps) {
+  const { shipment, shift, shiftTransition, isLeaving, onUnassign } = props;
+  const { sortTransition } = useDragMotion();
   const { trackingId, routeOrder, status } = shipment;
   const isDelivered = status === 'Delivered';
   const {
@@ -26,15 +33,27 @@ export const QueueCard = memo(function QueueCard({ shipment, onUnassign }: Queue
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: trackingId, disabled: { draggable: isDelivered } });
+  } = useSortable({
+    id: trackingId,
+    disabled: { draggable: isDelivered },
+    transition: sortTransition,
+    // The cards already moved aside during the drag, so the drop must not move them again.
+    animateLayoutChanges: () => false,
+  });
 
   return (
     <BoardCard
       ref={setNodeRef}
       shipment={shipment}
       {...listeners}
-      style={{ transform: CSS.Translate.toString(transform), transition }}
-      sx={{ opacity: isDragging ? 0.4 : 1, cursor: isDelivered ? 'default' : 'grab' }}
+      style={{
+        transform: shift ? `translateY(${shift}px)` : CSS.Translate.toString(transform),
+        transition: shiftTransition ?? transition,
+      }}
+      sx={{
+        opacity: isLeaving ? 0 : isDragging ? 0.4 : 1,
+        cursor: isDelivered ? 'default' : 'grab',
+      }}
       chip={<StatusChip status={status} />}
       handle={
         <>

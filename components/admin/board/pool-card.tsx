@@ -10,10 +10,15 @@ import { BoardCard } from './board-card';
 
 interface PoolCardProps {
   shipment: Shipment;
+  shift: number;
+  shiftTransition?: string;
+  /** The card is over the other column, so its old place closes. */
+  isLeaving: boolean;
   onAssign: (trackingId: string) => void;
 }
 
-export const PoolCard = memo(function PoolCard({ shipment, onAssign }: PoolCardProps) {
+export const PoolCard = memo(function PoolCard(props: PoolCardProps) {
+  const { shipment, shift, shiftTransition, isLeaving, onAssign } = props;
   const { trackingId, priority } = shipment;
   const { setNodeRef, setActivatorNodeRef, attributes, listeners, isDragging } = useDraggable({
     id: trackingId,
@@ -24,7 +29,8 @@ export const PoolCard = memo(function PoolCard({ shipment, onAssign }: PoolCardP
       ref={setNodeRef}
       shipment={shipment}
       {...listeners}
-      sx={{ opacity: isDragging ? 0.4 : 1 }}
+      style={{ transform: `translateY(${shift}px)`, transition: shiftTransition }}
+      sx={{ opacity: isLeaving ? 0 : isDragging ? 0.4 : 1 }}
       chip={<PriorityChip priority={priority} />}
       handle={
         <DragHandle

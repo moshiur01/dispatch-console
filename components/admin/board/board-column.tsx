@@ -5,6 +5,8 @@ import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { useDragMotion } from '@/hooks/use-drag-motion';
+import { CARD_GAP } from '@/lib/board-drag';
 
 interface BoardColumnProps {
   id: string;
@@ -12,12 +14,15 @@ interface BoardColumnProps {
   subtitle: string;
   count: number;
   emptyText: string;
-  isDropTarget: boolean;
+  /** The free space that shows where the dragged card will land. */
+  slot: { top: number; height: number } | null;
   children: ReactNode;
 }
 
 export function BoardColumn(props: BoardColumnProps) {
-  const { id, title, subtitle, count, emptyText, isDropTarget, children } = props;
+  const { id, title, subtitle, count, emptyText, slot, children } = props;
+  const isDropTarget = slot !== null;
+  const { shiftTransition } = useDragMotion();
   const { setNodeRef } = useDroppable({ id });
 
   return (
@@ -43,7 +48,7 @@ export function BoardColumn(props: BoardColumnProps) {
           transition: 'background-color 150ms, border-color 150ms',
         }}
       >
-        {count === 0 ? (
+        {count === 0 && !slot && (
           <Typography
             variant="body2"
             color="textSecondary"
@@ -51,9 +56,27 @@ export function BoardColumn(props: BoardColumnProps) {
           >
             {emptyText}
           </Typography>
-        ) : (
-          <Stack spacing={1}>{children}</Stack>
         )}
+        <Box sx={{ position: 'relative' }}>
+          {slot && (
+            <Box
+              aria-hidden
+              sx={{
+                position: 'absolute',
+                insetInline: 0,
+                top: 0,
+                height: slot.height,
+                transform: `translateY(${slot.top}px)`,
+                transition: shiftTransition,
+                borderRadius: 1,
+                border: '1px dashed',
+                borderColor: 'secondary.main',
+                bgcolor: 'rgba(15, 118, 110, 0.12)',
+              }}
+            />
+          )}
+          <Stack sx={{ gap: `${CARD_GAP}px` }}>{children}</Stack>
+        </Box>
       </Box>
     </Paper>
   );

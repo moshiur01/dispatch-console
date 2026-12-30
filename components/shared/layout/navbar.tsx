@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
+import { toast } from 'sonner';
 import { useAppSelector } from '@/hooks/use-store';
 import { logout } from '@/lib/auth';
 import { selectCurrentUser } from '@/store/auth/auth-selectors';
@@ -14,6 +15,15 @@ export function Navbar() {
   if (!user) return null;
 
   const isAdmin = user.role === 'admin';
+
+  async function handleLogout() {
+    try {
+      await logout();
+      toast.success('Signed out');
+    } catch {
+      toast.error('Could not sign out. Please try again.');
+    }
+  }
 
   return (
     <AppBar position="sticky" color={isAdmin ? 'primary' : 'secondary'}>
@@ -41,7 +51,7 @@ export function Navbar() {
         <Button
           color="inherit"
           startIcon={<LogoutIcon />}
-          onClick={logout}
+          onClick={handleLogout}
           sx={{ ml: { xs: 'auto', md: 0 }, flexShrink: 0 }}
         >
           Log out

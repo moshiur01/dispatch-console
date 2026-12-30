@@ -15,27 +15,21 @@ import { StatusChip } from '@/components/shared/shipment/status-chip';
 import { TruncatedText } from '@/components/shared/truncated-text';
 import { DEMO_DRIVER } from '@/data/drivers';
 import { SHIPMENT_PRIORITIES, SHIPMENT_STATUSES } from '@/data/shipment-options';
-import { useAppDispatch } from '@/hooks/use-store';
+import { useShipmentActions } from '@/hooks/use-shipment-actions';
 import type { Shipment, ShipmentStatus } from '@/interface';
 import { formatAddress, formatCurrency, formatItemCount, formatName } from '@/lib/format';
-import {
-  priorityChanged,
-  shipmentAssigned,
-  shipmentUnassigned,
-  statusChanged,
-} from '@/store/shipments/shipments-slice';
 import { COLUMNS, PINNED_LEFT, PINNED_RIGHT } from './columns';
 import { InlineSelect } from './inline-select';
 
 export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: Shipment }) {
-  const dispatch = useAppDispatch();
+  const { assign, unassign, changePriority, changeStatus } = useShipmentActions();
   const [isOpen, setIsOpen] = useState(false);
   const [isReporting, setIsReporting] = useState(false);
   const { trackingId, recipient, items, status, priority, driverNote } = shipment;
   const { address } = recipient;
 
-  function changeStatus(next: ShipmentStatus, note?: string) {
-    dispatch(statusChanged({ trackingId, status: next, driverId: DEMO_DRIVER.id, note }));
+  function saveStatus(next: ShipmentStatus, note?: string) {
+    changeStatus(trackingId, next, DEMO_DRIVER.id, note);
   }
 
   return (
@@ -91,7 +85,7 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
             label={`Priority of ${trackingId}`}
             value={priority}
             options={SHIPMENT_PRIORITIES}
-            onChange={(next) => dispatch(priorityChanged({ trackingId, priority: next }))}
+            onChange={(next) => changePriority(trackingId, next)}
             renderOption={(option) => <PriorityChip priority={option} />}
           />
         </TableCell>
@@ -100,7 +94,7 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
             label={`Status of ${trackingId}`}
             value={status}
             options={SHIPMENT_STATUSES}
-            onChange={(next) => (next === 'Failed' ? setIsReporting(true) : changeStatus(next))}
+            onChange={(next) => (next === 'Failed' ? setIsReporting(true) : saveStatus(next))}
             renderOption={(option) => <StatusChip status={option} />}
           />
           {isReporting && (
@@ -108,7 +102,7 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
               trackingId={trackingId}
               onClose={() => setIsReporting(false)}
               onSave={(note) => {
-                changeStatus('Failed', note);
+                saveStatus('Failed', note);
                 setIsReporting(false);
               }}
             />
@@ -116,18 +110,14 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
         </TableCell>
         <TableCell sx={PINNED_RIGHT}>
           {status === 'Unassigned' ? (
-            <Button
-              size="small"
-              variant="outlined"
-              onClick={() => dispatch(shipmentAssigned({ trackingId, driverId: DEMO_DRIVER.id }))}
-            >
+            <Button size="small" variant="outlined" onClick={() => assign(trackingId)}>
               Assign
             </Button>
           ) : (
             <Button
               size="small"
               disabled={status === 'Delivered'}
-              onClick={() => dispatch(shipmentUnassigned({ trackingId }))}
+              onClick={() => unassign(trackingId)}
             >
               Unassign
             </Button>

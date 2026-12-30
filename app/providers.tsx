@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import { Provider } from 'react-redux';
+import { Toaster } from '@/components/shared/toaster';
 import { theme } from '@/lib/theme';
 import { watchAuth } from '@/lib/auth';
 import { createPersistedStore } from '@/store';
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         {children}
+        <Toaster />
       </ThemeProvider>
     </Provider>
   );

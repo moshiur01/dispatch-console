@@ -1,6 +1,4 @@
-import { memo, useState } from 'react';
-import { useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -8,8 +6,8 @@ import Collapse from '@mui/material/Collapse';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+import type { SxProps } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { DragHandle } from '@/components/shared/drag-handle';
 import { ManifestTable } from '@/components/shared/shipment/manifest-table';
 import { PriorityChip } from '@/components/shared/shipment/priority-chip';
 import { StatusChip } from '@/components/shared/shipment/status-chip';
@@ -17,51 +15,30 @@ import { TruncatedText } from '@/components/shared/truncated-text';
 import type { Shipment, ShipmentStatus } from '@/interface';
 import { formatAddress, formatCurrency, formatItemCount, formatName } from '@/lib/format';
 
-interface StopCardProps {
+interface StopCardProps extends HTMLAttributes<HTMLElement> {
   shipment: Shipment;
-  onStatusChange: (trackingId: string, status: ShipmentStatus) => void;
+  isOpen: boolean;
+  onToggleItems?: (trackingId: string) => void;
+  onStatusChange?: (trackingId: string, status: ShipmentStatus) => void;
+  handle: ReactNode;
+  ref?: Ref<HTMLLIElement>;
+  sx?: SxProps;
 }
 
-export const StopCard = memo(function StopCard({ shipment, onStatusChange }: StopCardProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function StopCard(props: StopCardProps) {
+  const { shipment, isOpen, onToggleItems, onStatusChange, handle, ref, sx, ...rest } = props;
   const { trackingId, recipient, status, priority, routeOrder, driverNote } = shipment;
   const isDelivered = status === 'Delivered';
-  const {
-    setNodeRef,
-    setActivatorNodeRef,
-    attributes,
-    listeners,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: trackingId, disabled: { draggable: isDelivered } });
 
   return (
-    <Paper
-      component="li"
-      ref={setNodeRef}
-      {...listeners}
-      style={{ transform: CSS.Translate.toString(transform), transition }}
-      sx={{
-        position: 'relative',
-        zIndex: isDragging ? 1 : 0,
-        boxShadow: isDragging ? 6 : 0,
-        cursor: isDelivered ? 'default' : isDragging ? 'grabbing' : 'grab',
-        listStyle: 'none',
-      }}
-    >
+    <Paper component="li" ref={ref} {...rest} sx={{ listStyle: 'none', ...(sx as object) }}>
       <Stack
         direction={{ xs: 'column', md: 'row' }}
         spacing={1.5}
         sx={{ p: 1.5, alignItems: { md: 'center' } }}
       >
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flex: 1, minWidth: 0 }}>
-          <DragHandle
-            label={`Move ${trackingId}`}
-            activatorRef={setActivatorNodeRef}
-            attributes={attributes}
-            disabled={isDelivered}
-          />
+          {handle}
           <Box
             sx={{
               display: 'grid',
@@ -111,7 +88,7 @@ export const StopCard = memo(function StopCard({ shipment, onStatusChange }: Sto
           <Button
             color="inherit"
             aria-expanded={isOpen}
-            onClick={() => setIsOpen((open) => !open)}
+            onClick={() => onToggleItems?.(trackingId)}
             endIcon={
               <KeyboardArrowDownIcon
                 sx={{
@@ -128,14 +105,14 @@ export const StopCard = memo(function StopCard({ shipment, onStatusChange }: Sto
               <Button
                 variant="outlined"
                 color="error"
-                onClick={() => onStatusChange(trackingId, 'Failed')}
+                onClick={() => onStatusChange?.(trackingId, 'Failed')}
               >
                 Failed
               </Button>
               <Button
                 variant="contained"
                 color="success"
-                onClick={() => onStatusChange(trackingId, 'Delivered')}
+                onClick={() => onStatusChange?.(trackingId, 'Delivered')}
               >
                 Delivered
               </Button>
@@ -143,7 +120,7 @@ export const StopCard = memo(function StopCard({ shipment, onStatusChange }: Sto
           ) : (
             <Button
               variant="outlined"
-              onClick={() => onStatusChange(trackingId, 'Out for Delivery')}
+              onClick={() => onStatusChange?.(trackingId, 'Out for Delivery')}
             >
               {isDelivered ? 'Undo' : 'Try again'}
             </Button>
@@ -158,4 +135,4 @@ export const StopCard = memo(function StopCard({ shipment, onStatusChange }: Sto
       </Collapse>
     </Paper>
   );
-});
+}

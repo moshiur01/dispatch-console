@@ -57,7 +57,7 @@ Then open http://localhost:5173.
 
 ## Stack
 
-React 19, TypeScript, Vite, Material UI, Redux Toolkit, React Router, Firebase Authentication, dnd-kit and Vitest.
+React 19, TypeScript, Vite, Material UI, Redux Toolkit, React Router, Firebase Authentication, dnd-kit, Sonner and Vitest.
 
 ## Structure
 

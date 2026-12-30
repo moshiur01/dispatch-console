@@ -7,6 +7,7 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import { toast } from 'sonner';
 import type { DemoAccount } from '@/interface';
 import { isAuthConfigured, login } from '@/lib/auth';
 import { DemoCredentials } from './demo-credentials';
@@ -56,6 +57,7 @@ export function LoginForm() {
     try {
       // On success the auth state changes and GuestOnly redirects to the right page.
       await login(trimmedEmail, password);
+      toast.success('Signed in', { description: trimmedEmail });
     } catch (error) {
       setFormError((error as Error).message);
     } finally {

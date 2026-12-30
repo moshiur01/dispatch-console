@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useState } from 'react';
+import { useState } from 'react';
 import {
   DndContext,
   DragOverlay,
@@ -8,72 +8,80 @@ import {
 } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import Box from '@mui/material/Box';
+import { PriorityChip } from '@/components/shared/shipment/priority-chip';
+import { StatusChip } from '@/components/shared/shipment/status-chip';
 import { DEMO_DRIVER } from '@/data/drivers';
+import { useDragMotion } from '@/hooks/use-drag-motion';
 import { useDragSensors } from '@/hooks/use-drag-sensors';
+import { useShipmentActions } from '@/hooks/use-shipment-actions';
 import { useAppDispatch, useAppSelector } from '@/hooks/use-store';
-import { detectBoardCollision, getInsertPosition, POOL_ID, QUEUE_ID } from '@/lib/board-drag';
+import {
+  CARD_GAP,
+  detectBoardCollision,
+  getCardShift,
+  getDropPreview,
+  POOL_ID,
+  QUEUE_ID,
+  type DropPreview,
+} from '@/lib/board-drag';
 import {
   selectDriverRoute,
   selectUnassignedShipments,
 } from '@/store/shipments/shipments-selectors';
-import { shipmentAssigned, shipmentUnassigned, stopMoved } from '@/store/shipments/shipments-slice';
+import { stopMoved } from '@/store/shipments/shipments-slice';
 import { BoardCard } from './board-card';
 import { BoardColumn } from './board-column';
 import { PoolCard } from './pool-card';
 import { QueueCard } from './queue-card';
 
-function InsertLine() {
-  return <Box aria-hidden sx={{ height: 3, borderRadius: 2, bgcolor: 'secondary.main' }} />;
-}
-
 export function DispatchBoard() {
   const dispatch = useAppDispatch();
+  const { assign, unassign } = useShipmentActions();
   const sensors = useDragSensors();
   const pool = useAppSelector(selectUnassignedShipments);
   const queue = useAppSelector((state) => selectDriverRoute(state, DEMO_DRIVER.id));
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [insertPosition, setInsertPosition] = useState<number | null>(null);
-  const [isOverPool, setIsOverPool] = useState(false);
+  const [preview, setPreview] = useState<DropPreview | null>(null);
+  const { dropAnimation, shiftTransition } = useDragMotion();
 
+  const poolIds = pool.map(({ trackingId }) => trackingId);
   const queueIds = queue.map(({ trackingId }) => trackingId);
-  const poolCard = pool.find(({ trackingId }) => trackingId === activeId);
-  const queueCard = queue.find(({ trackingId }) => trackingId === activeId);
-  const activeShipment = poolCard ?? queueCard;
+  const poolIndex = poolIds.indexOf(activeId ?? '');
+  const queueIndex = queueIds.indexOf(activeId ?? '');
+  const activeShipment = pool[poolIndex] ?? queue[queueIndex];
+  // Only while dragging. After the drop the new layout must apply at once, without a second move.
+  const cardTransition = activeId ? shiftTransition : undefined;
 
-  const assign = useCallback(
-    (trackingId: string) => dispatch(shipmentAssigned({ trackingId, driverId: DEMO_DRIVER.id })),
-    [dispatch]
-  );
-  const unassign = useCallback(
-    (trackingId: string) => dispatch(shipmentUnassigned({ trackingId })),
-    [dispatch]
-  );
+  const getSlot = (column: DropPreview['column']) =>
+    preview?.column === column
+      ? { top: preview.position * (preview.height + CARD_GAP), height: preview.height }
+      : null;
 
   function reset() {
     setActiveId(null);
-    setInsertPosition(null);
-    setIsOverPool(false);
+    setPreview(null);
   }
 
   function handleDragMove(event: DragMoveEvent) {
-    setInsertPosition(poolCard ? getInsertPosition(event, queueIds) : null);
-    setIsOverPool(event.over?.id === POOL_ID);
+    const next = getDropPreview(event, poolIds, queueIds);
+    // Keep the same object when nothing changed, so the cards do not render on every pixel.
+    setPreview((current) =>
+      current?.column === next?.column && current?.position === next?.position ? current : next
+    );
   }
 
   function handleDragEnd(event: DragEndEvent) {
     reset();
     const trackingId = String(event.active.id);
-    const overId = event.over?.id;
-    if (!overId) return;
+    const overId = event.over && String(event.over.id);
+    const drop = getDropPreview(event, poolIds, queueIds);
 
-    if (poolCard) {
-      const position = getInsertPosition(event, queueIds);
-      if (position === null) return;
-      dispatch(shipmentAssigned({ trackingId, driverId: DEMO_DRIVER.id, position }));
-    } else if (overId === POOL_ID) {
+    if (drop?.column === QUEUE_ID) {
+      assign(trackingId, drop.position);
+    } else if (drop?.column === POOL_ID) {
       unassign(trackingId);
-    } else if (overId !== trackingId && overId !== QUEUE_ID) {
-      dispatch(stopMoved({ trackingId, position: queueIds.indexOf(String(overId)) }));
+    } else if (overId && overId !== trackingId && queueIds.includes(overId)) {
+      dispatch(stopMoved({ trackingId, position: queueIds.indexOf(overId) }));
     }
   }
 
@@ -99,10 +107,17 @@ export function DispatchBoard() {
           subtitle="Drag a parcel into the queue, or press +"
           count={pool.length}
           emptyText="Every shipment has a driver."
-          isDropTarget={Boolean(queueCard) && isOverPool}
+          slot={getSlot(POOL_ID)}
         >
-          {pool.map((shipment) => (
-            <PoolCard key={shipment.trackingId} shipment={shipment} onAssign={assign} />
+          {pool.map((shipment, index) => (
+            <PoolCard
+              key={shipment.trackingId}
+              shipment={shipment}
+              shift={getCardShift(preview, POOL_ID, index, poolIndex)}
+              shiftTransition={cardTransition}
+              isLeaving={preview !== null && index === poolIndex}
+              onAssign={assign}
+            />
           ))}
         </BoardColumn>
 
@@ -112,23 +127,36 @@ export function DispatchBoard() {
           subtitle={DEMO_DRIVER.email}
           count={queue.length}
           emptyText="Drop a shipment here to assign it."
-          isDropTarget={insertPosition !== null}
+          slot={getSlot(QUEUE_ID)}
         >
           <SortableContext items={queueIds} strategy={verticalListSortingStrategy}>
             {queue.map((shipment, index) => (
-              <Fragment key={shipment.trackingId}>
-                {insertPosition === index && <InsertLine />}
-                <QueueCard shipment={shipment} onUnassign={unassign} />
-              </Fragment>
+              <QueueCard
+                key={shipment.trackingId}
+                shipment={shipment}
+                shift={getCardShift(preview, QUEUE_ID, index, queueIndex)}
+                shiftTransition={cardTransition}
+                isLeaving={preview !== null && index === queueIndex}
+                onUnassign={unassign}
+              />
             ))}
-            {insertPosition === queue.length && <InsertLine />}
           </SortableContext>
         </BoardColumn>
       </Box>
 
-      <DragOverlay dropAnimation={null}>
+      <DragOverlay dropAnimation={dropAnimation}>
         {activeShipment && (
-          <BoardCard shipment={activeShipment} sx={{ cursor: 'grabbing', boxShadow: 6 }} />
+          <BoardCard
+            shipment={activeShipment}
+            chip={
+              poolIndex >= 0 ? (
+                <PriorityChip priority={activeShipment.priority} />
+              ) : (
+                <StatusChip status={activeShipment.status} />
+              )
+            }
+            sx={{ cursor: 'grabbing', boxShadow: 6 }}
+          />
         )}
       </DragOverlay>
     </DndContext>
