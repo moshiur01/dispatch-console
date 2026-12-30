@@ -1,12 +1,22 @@
-import Chip, { type ChipProps } from '@mui/material/Chip';
+import Chip from '@mui/material/Chip';
+import { PRIORITY_STYLES } from '@/data/shipment-styles';
 import type { ShipmentPriority } from '@/interface';
 
-const COLORS: Record<ShipmentPriority, ChipProps['color']> = {
-  Standard: 'default',
-  Express: 'warning',
-  Fragile: 'error',
-};
-
 export function PriorityChip({ priority }: { priority: ShipmentPriority }) {
-  return <Chip label={priority} size="small" variant="outlined" color={COLORS[priority]} />;
+  const { color, icon: Icon } = PRIORITY_STYLES[priority];
+
+  return (
+    <Chip
+      label={priority}
+      size="small"
+      variant="outlined"
+      icon={<Icon />}
+      sx={{
+        fontWeight: 500,
+        borderColor: 'divider',
+        bgcolor: 'background.paper',
+        '& .MuiChip-icon': { color, fontSize: 16, ml: 0.75, mr: -0.25 },
+      }}
+    />
+  );
 }

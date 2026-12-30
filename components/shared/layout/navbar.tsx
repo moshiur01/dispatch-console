@@ -1,4 +1,3 @@
-import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
@@ -6,16 +5,14 @@ import Chip from '@mui/material/Chip';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import { toast } from 'sonner';
-import { useAppSelector } from '@/hooks/use-store';
+import { Brand } from '@/components/shared/brand';
+import type { AuthUser } from '@/interface';
 import { logout } from '@/lib/auth';
-import { selectCurrentUser } from '@/store/auth/auth-selectors';
+import { formatToday } from '@/lib/format';
+import { ROLE_LABELS } from '@/lib/roles';
+import { TOP_BAR_HEIGHT } from '@/lib/theme';
 
-export function Navbar() {
-  const user = useAppSelector(selectCurrentUser);
-  if (!user) return null;
-
-  const isAdmin = user.role === 'admin';
-
+export function Navbar({ user }: { user: AuthUser }) {
   async function handleLogout() {
     try {
       await logout();
@@ -26,30 +23,30 @@ export function Navbar() {
   }
 
   return (
-    <AppBar position="sticky" color={isAdmin ? 'primary' : 'secondary'}>
-      <Toolbar sx={{ gap: 1.5 }}>
-        <LocalShippingIcon />
-        <Typography
-          component="span"
-          noWrap
-          sx={{ fontWeight: 650, display: { xs: 'none', sm: 'block' } }}
-        >
-          Dispatch Console
-        </Typography>
+    <AppBar position="sticky" color="primary" sx={{ zIndex: 'appBar' }}>
+      <Toolbar sx={{ gap: 2, height: { sm: TOP_BAR_HEIGHT } }}>
+        <Brand onDark />
         <Chip
-          label={isAdmin ? 'Dispatch Manager' : 'Delivery Driver'}
+          label={ROLE_LABELS[user.role]}
           size="small"
-          sx={{ bgcolor: 'common.white', color: 'text.primary' }}
+          sx={{
+            display: { xs: 'none', sm: 'flex' },
+            color: 'inherit',
+            bgcolor: 'primary.dark',
+            fontWeight: 500,
+          }}
         />
         <Typography
           variant="body2"
           noWrap
           sx={{ ml: 'auto', display: { xs: 'none', md: 'block' } }}
         >
-          {user.email}
+          {formatToday()}
         </Typography>
         <Button
+          variant="outlined"
           color="inherit"
+          size="small"
           startIcon={<LogoutIcon />}
           onClick={handleLogout}
           sx={{ ml: { xs: 'auto', md: 0 }, flexShrink: 0 }}

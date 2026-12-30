@@ -5,7 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import { SHIPMENT_PRIORITIES, SHIPMENT_STATUSES } from '@/data/shipment-options';
+import { SHIPMENT_PRIORITIES } from '@/data/shipment-options';
 import { useAppDispatch, useAppSelector } from '@/hooks/use-store';
 import { selectCities, selectFilters, selectHasFilters } from '@/store/filters/filters-selectors';
 import { filtersChanged, filtersCleared } from '@/store/filters/filters-slice';
@@ -13,12 +13,21 @@ import { FilterSelect } from './filter-select';
 
 export function TableToolbar() {
   const dispatch = useAppDispatch();
-  const { search, statuses, priorities, cities } = useAppSelector(selectFilters);
+  const { search, priorities, cities } = useAppSelector(selectFilters);
   const hasFilters = useAppSelector(selectHasFilters);
   const cityOptions = useAppSelector(selectCities);
 
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
+    <Stack
+      direction="row"
+      sx={{
+        flexWrap: 'wrap',
+        gap: 1.5,
+        flex: { xl: '0 1 800px' },
+        justifyContent: { xl: 'flex-end' },
+        alignItems: 'center',
+      }}
+    >
       <TextField
         size="small"
         placeholder="Search tracking ID or recipient"
@@ -47,12 +56,6 @@ export function TableToolbar() {
             ),
           },
         }}
-      />
-      <FilterSelect
-        label="Status"
-        options={SHIPMENT_STATUSES}
-        value={statuses}
-        onChange={(value) => dispatch(filtersChanged({ statuses: value }))}
       />
       <FilterSelect
         label="Priority"

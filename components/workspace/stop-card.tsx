@@ -48,9 +48,9 @@ export function StopCard(props: StopCardProps) {
               height: 28,
               borderRadius: '50%',
               typography: 'body2',
-              fontWeight: 650,
+              fontWeight: 600,
               color: 'common.white',
-              bgcolor: status === 'Out for Delivery' ? 'secondary.main' : 'text.secondary',
+              bgcolor: status === 'Out for Delivery' ? 'primary.main' : 'text.secondary',
             }}
           >
             {routeOrder}
@@ -81,7 +81,7 @@ export function StopCard(props: StopCardProps) {
           sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center', justifyContent: 'flex-end' }}
         >
           <Typography
-            sx={{ fontWeight: 650, fontVariantNumeric: 'tabular-nums', mr: { xs: 'auto', md: 1 } }}
+            sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums', mr: { xs: 'auto', md: 1 } }}
           >
             {formatCurrency(shipment.codAmount)}
           </Typography>

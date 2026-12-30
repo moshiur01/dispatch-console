@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
-import Skeleton from '@mui/material/Skeleton';
-import Stack from '@mui/material/Stack';
 import { useSeedShipments } from '@/hooks/use-seed-shipments';
 
+interface ShipmentsGateProps {
+  /** Shown while the shipments load. */
+  fallback: ReactNode;
+  children: ReactNode;
+}
+
 /** Shows the page only when shipments are ready. */
-export function ShipmentsGate({ children }: { children: ReactNode }) {
+export function ShipmentsGate({ fallback, children }: ShipmentsGateProps) {
   const { status, error, retry } = useSeedShipments();
 
   if (status === 'failed') {
@@ -26,10 +30,9 @@ export function ShipmentsGate({ children }: { children: ReactNode }) {
 
   if (status !== 'succeeded') {
     return (
-      <Stack spacing={2} role="status" aria-label="Loading shipments">
-        <Skeleton variant="rounded" height={96} />
-        <Skeleton variant="rounded" height={320} />
-      </Stack>
+      <div role="status" aria-label="Loading shipments">
+        <div aria-hidden>{fallback}</div>
+      </div>
     );
   }
 

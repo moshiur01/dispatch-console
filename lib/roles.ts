@@ -11,3 +11,8 @@ export function getRole(email: string | null): UserRole | null {
   const account = DEMO_ACCOUNTS.find(({ email: known }) => known === email?.toLowerCase());
   return account?.role ?? null;
 }
+
+export const ROLE_LABELS: Record<UserRole, string> = {
+  admin: 'Dispatch Manager',
+  user: 'Delivery Driver',
+};

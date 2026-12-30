@@ -95,6 +95,7 @@ export function DispatchBoard() {
       onDragCancel={reset}
     >
       <Box
+        id="board"
         sx={{
           display: 'grid',
           gap: 2,

@@ -32,7 +32,7 @@ export function ManifestTable({ shipment }: { shipment: Shipment }) {
               <TableCell align="right">{formatCurrency(item.subtotal)}</TableCell>
             </TableRow>
           ))}
-          <TableRow sx={{ '& > td': { borderBottom: 0, fontWeight: 650 } }}>
+          <TableRow sx={{ '& > td': { borderBottom: 0, fontWeight: 600 } }}>
             <TableCell>COD total, after discounts</TableCell>
             <TableCell />
             <TableCell sx={{ display: { xs: 'none', sm: 'table-cell' } }} />

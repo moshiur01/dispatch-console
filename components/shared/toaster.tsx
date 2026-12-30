@@ -2,6 +2,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ErrorIcon from '@mui/icons-material/Error';
 import { useTheme } from '@mui/material/styles';
 import { Toaster as SonnerToaster } from 'sonner';
+import { TOP_BAR_HEIGHT } from '@/lib/theme';
 
 /** Sonner with the fonts and colours of the MUI theme. */
 export function Toaster() {
@@ -9,7 +10,10 @@ export function Toaster() {
 
   return (
     <SonnerToaster
-      position="bottom-center"
+      position="top-right"
+      // Below the top bar, so a toast never covers the Log out button.
+      offset={{ top: TOP_BAR_HEIGHT + 12, right: 24 }}
+      mobileOffset={{ top: 68 }}
       icons={{
         success: <CheckCircleIcon color="success" fontSize="small" />,
         error: <ErrorIcon color="error" fontSize="small" />,

@@ -4,6 +4,7 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import type { SxProps } from '@mui/material/styles';
 import { DragHandle } from '@/components/shared/drag-handle';
+import { RecipientAvatar } from '@/components/shared/shipment/recipient-avatar';
 import { TruncatedText } from '@/components/shared/truncated-text';
 import type { Shipment } from '@/interface';
 import { formatAddress, formatName } from '@/lib/format';
@@ -24,10 +25,20 @@ export function BoardCard({ shipment, ref, handle, chip, children, sx, ...props 
     <Paper
       ref={ref}
       {...props}
-      sx={{ px: 1, py: 1, cursor: 'grab', userSelect: 'none', ...(sx as object) }}
+      sx={{
+        px: 1,
+        py: 1,
+        cursor: 'grab',
+        userSelect: 'none',
+        '&:hover': { borderColor: 'primary.main' },
+        ...(sx as object),
+      }}
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         {handle ?? <DragHandle label={`Move ${trackingId}`} />}
+        <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+          <RecipientAvatar recipient={recipient} />
+        </Box>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           sx={{ flex: 1, minWidth: 0, gap: { xs: 0.5, sm: 1 }, alignItems: { sm: 'center' } }}

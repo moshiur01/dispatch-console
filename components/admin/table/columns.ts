@@ -1,14 +1,14 @@
 export const COLUMNS = [
-  { label: 'Tracking ID', width: 150 },
-  { label: 'Recipient', width: 190 },
-  { label: 'Phone', width: 160 },
-  { label: 'Street address', width: 190 },
-  { label: 'City / postal code', width: 180 },
-  { label: 'Manifest items', width: 260 },
-  { label: 'COD total', width: 120, align: 'right' },
-  { label: 'Priority', width: 140 },
-  { label: 'Status', width: 180 },
-  { label: 'Actions', width: 120 },
+  { label: 'Tracking ID', width: 140 },
+  { label: 'Recipient', width: 215 },
+  { label: 'Phone', width: 155 },
+  { label: 'Street address', width: 175 },
+  { label: 'City / postal code', width: 165 },
+  { label: 'Manifest items', width: 170 },
+  { label: 'COD total', width: 115, align: 'right' },
+  { label: 'Priority', width: 165 },
+  { label: 'Status', width: 185 },
+  { label: 'Actions', width: 110 },
 ] as const;
 
 export const TABLE_WIDTH = COLUMNS.reduce((total, { width }) => total + width, 0);
@@ -19,8 +19,6 @@ export const PINNED_LEFT = {
   left: 0,
   zIndex: 1,
   bgcolor: 'background.paper',
-  borderRight: '1px solid',
-  borderRightColor: 'divider',
 } as const;
 
 /** On phones two fixed columns would cover the table, so only the left one stays. */

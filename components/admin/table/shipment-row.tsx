@@ -8,13 +8,16 @@ import IconButton from '@mui/material/IconButton';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
+import { TINT } from '@/lib/theme';
 import { FailureDialog } from '@/components/shared/shipment/failure-dialog';
 import { ManifestTable } from '@/components/shared/shipment/manifest-table';
 import { PriorityChip } from '@/components/shared/shipment/priority-chip';
+import { RecipientAvatar } from '@/components/shared/shipment/recipient-avatar';
 import { StatusChip } from '@/components/shared/shipment/status-chip';
 import { TruncatedText } from '@/components/shared/truncated-text';
 import { DEMO_DRIVER } from '@/data/drivers';
 import { SHIPMENT_PRIORITIES, SHIPMENT_STATUSES } from '@/data/shipment-options';
+import { STATUS_COLORS } from '@/data/shipment-styles';
 import { useShipmentActions } from '@/hooks/use-shipment-actions';
 import type { Shipment, ShipmentStatus } from '@/interface';
 import { formatAddress, formatCurrency, formatItemCount, formatName } from '@/lib/format';
@@ -34,7 +37,9 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
 
   return (
     <>
-      <TableRow sx={{ '& > td': { borderBottom: 0, height: 56 } }}>
+      <TableRow
+        sx={{ '& > td': { borderBottom: 0, height: 60 }, '&:hover > td': { bgcolor: TINT.hover } }}
+      >
         <TableCell sx={PINNED_LEFT}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             <IconButton
@@ -52,16 +57,21 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
                 }}
               />
             </IconButton>
-            <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+            <Typography variant="body2" noWrap sx={{ fontWeight: 600, color: 'primary.main' }}>
               {trackingId}
             </Typography>
           </Box>
         </TableCell>
         <TableCell>
-          <TruncatedText>{formatName(recipient)}</TruncatedText>
-          <TruncatedText variant="caption" color="textSecondary" component="p">
-            {recipient.company}
-          </TruncatedText>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+            <RecipientAvatar recipient={recipient} />
+            <Box sx={{ minWidth: 0 }}>
+              <TruncatedText sx={{ fontWeight: 500 }}>{formatName(recipient)}</TruncatedText>
+              <TruncatedText variant="caption" color="textSecondary" component="p">
+                {recipient.company}
+              </TruncatedText>
+            </Box>
+          </Box>
         </TableCell>
         <TableCell>
           <TruncatedText>{recipient.phone}</TruncatedText>
@@ -77,7 +87,7 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
             {`${formatItemCount(items.length)}: ${items.map(({ title }) => title).join(', ')}`}
           </TruncatedText>
         </TableCell>
-        <TableCell align="right" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+        <TableCell align="right" sx={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
           {formatCurrency(shipment.codAmount)}
         </TableCell>
         <TableCell>
@@ -95,6 +105,7 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
             value={status}
             options={SHIPMENT_STATUSES}
             onChange={(next) => (next === 'Failed' ? setIsReporting(true) : saveStatus(next))}
+            color={STATUS_COLORS[status]}
             renderOption={(option) => <StatusChip status={option} />}
           />
           {isReporting && (
@@ -110,12 +121,17 @@ export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: S
         </TableCell>
         <TableCell sx={PINNED_RIGHT}>
           {status === 'Unassigned' ? (
-            <Button size="small" variant="outlined" onClick={() => assign(trackingId)}>
+            <Button
+              size="small"
+              sx={{ bgcolor: TINT.selected, color: 'primary.dark' }}
+              onClick={() => assign(trackingId)}
+            >
               Assign
             </Button>
           ) : (
             <Button
               size="small"
+              color="error"
               disabled={status === 'Delivered'}
               onClick={() => unassign(trackingId)}
             >

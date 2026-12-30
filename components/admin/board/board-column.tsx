@@ -5,6 +5,7 @@ import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { TINT } from '@/lib/theme';
 import { useDragMotion } from '@/hooks/use-drag-motion';
 import { CARD_GAP } from '@/lib/board-drag';
 
@@ -29,7 +30,11 @@ export function BoardColumn(props: BoardColumnProps) {
     <Paper component="section" aria-label={title} sx={{ p: 2, minWidth: 0 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         <Typography variant="h2">{title}</Typography>
-        <Chip label={count} size="small" />
+        <Chip
+          label={count}
+          size="small"
+          sx={{ fontWeight: 600, color: 'primary.dark', bgcolor: TINT.selected }}
+        />
       </Stack>
       <Typography variant="body2" color="textSecondary" noWrap>
         {subtitle}
@@ -39,12 +44,13 @@ export function BoardColumn(props: BoardColumnProps) {
         sx={{
           mt: 1.5,
           p: 1,
-          height: { xs: 300, md: 380 },
+          height: { xs: 300, md: 400 },
           overflowY: 'auto',
+          scrollbarWidth: 'thin',
           borderRadius: 1,
           border: '1px dashed',
-          borderColor: isDropTarget ? 'secondary.main' : 'divider',
-          bgcolor: isDropTarget ? 'rgba(15, 118, 110, 0.07)' : 'background.default',
+          borderColor: isDropTarget ? 'primary.main' : 'transparent',
+          bgcolor: isDropTarget ? TINT.hover : TINT.column,
           transition: 'background-color 150ms, border-color 150ms',
         }}
       >
@@ -70,8 +76,8 @@ export function BoardColumn(props: BoardColumnProps) {
                 transition: shiftTransition,
                 borderRadius: 1,
                 border: '1px dashed',
-                borderColor: 'secondary.main',
-                bgcolor: 'rgba(15, 118, 110, 0.12)',
+                borderColor: 'primary.main',
+                bgcolor: TINT.selected,
               }}
             />
           )}
