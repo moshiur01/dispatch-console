@@ -20,15 +20,15 @@ interface FieldErrors {
   password?: string;
 }
 
-function validate(email: string, password: string): FieldErrors {
+const validate = (email: string, password: string): FieldErrors => {
   const errors: FieldErrors = {};
   if (!email) errors.email = 'Enter your email';
   else if (!EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email, like name@company.com';
   if (!password) errors.password = 'Enter your password';
   return errors;
-}
+};
 
-export function LoginForm() {
+export const LoginForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -38,14 +38,14 @@ export function LoginForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
-  function fillDemo(account: DemoAccount) {
+  const fillDemo = (account: DemoAccount) => {
     setEmail(account.email);
     setPassword(account.password);
     setFieldErrors({});
     setFormError('');
-  }
+  };
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedEmail = email.trim();
     const errors = validate(trimmedEmail, password);
@@ -64,7 +64,7 @@ export function LoginForm() {
     } finally {
       setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <Stack component="form" noValidate onSubmit={handleSubmit} spacing={2.5}>
@@ -133,4 +133,4 @@ export function LoginForm() {
       <DemoCredentials onSelect={fillDemo} disabled={isSubmitting} />
     </Stack>
   );
-}
+};

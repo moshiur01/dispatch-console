@@ -9,7 +9,7 @@ interface DemoCredentialsProps {
   disabled: boolean;
 }
 
-export function DemoCredentials({ onSelect, disabled }: DemoCredentialsProps) {
+export const DemoCredentials = ({ onSelect, disabled }: DemoCredentialsProps) => {
   return (
     <>
       <Divider sx={{ typography: 'body2', color: 'text.secondary' }}>Fill demo credentials</Divider>
@@ -28,4 +28,4 @@ export function DemoCredentials({ onSelect, disabled }: DemoCredentialsProps) {
       </Stack>
     </>
   );
-}
+};

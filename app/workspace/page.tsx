@@ -7,7 +7,7 @@ import { RouteList } from '@/components/workspace/route-list';
 import { useAppSelector } from '@/hooks/use-store';
 import { selectCurrentUser } from '@/store/auth/auth-selectors';
 
-export default function WorkspacePage() {
+const WorkspacePage = () => {
   const user = useAppSelector(selectCurrentUser);
   if (!user) return null;
 
@@ -26,4 +26,6 @@ export default function WorkspacePage() {
       </Box>
     </Stack>
   );
-}
+};
+
+export default WorkspacePage;

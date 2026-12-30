@@ -17,7 +17,7 @@ interface PoolCardProps {
   onAssign: (trackingId: string) => void;
 }
 
-export const PoolCard = memo(function PoolCard(props: PoolCardProps) {
+export const PoolCard = memo((props: PoolCardProps) => {
   const { shipment, shift, shiftTransition, isLeaving, onAssign } = props;
   const { trackingId, priority } = shipment;
   const { setNodeRef, setActivatorNodeRef, attributes, listeners, isDragging } = useDraggable({

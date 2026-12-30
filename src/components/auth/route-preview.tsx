@@ -13,7 +13,7 @@ const STOPS: { name: string; status: ShipmentStatus }[] = [
 ];
 
 /** The picture beside the login form, for wide screens only. */
-export function RoutePreview() {
+export const RoutePreview = () => {
   return (
     <Stack
       aria-hidden
@@ -89,4 +89,4 @@ export function RoutePreview() {
       </Stack>
     </Stack>
   );
-}
+};

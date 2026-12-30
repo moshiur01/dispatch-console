@@ -7,27 +7,9 @@ import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import { COLUMNS, PINNED_LEFT, PINNED_RIGHT } from './columns';
 import { TableFrame } from './table-frame';
+import { CellSkeleton } from './cell-skeleton';
 
-function CellSkeleton({ label }: { label: string }) {
-  if (label === 'Recipient') {
-    return (
-      <Stack direction="row" sx={{ alignItems: 'center', gap: 1.25 }}>
-        <Skeleton variant="circular" width={34} height={34} sx={{ flexShrink: 0 }} />
-        <Box sx={{ flex: 1 }}>
-          <Skeleton width="70%" />
-          <Skeleton width="90%" height={14} />
-        </Box>
-      </Stack>
-    );
-  }
-  if (label === 'Priority' || label === 'Status') {
-    return <Skeleton variant="rounded" height={32} />;
-  }
-  if (label === 'Actions') return <Skeleton variant="rounded" width={64} height={31} />;
-  return <Skeleton width="80%" sx={{ ml: label === 'COD total' ? 'auto' : 0 }} />;
-}
-
-export function TableSkeleton() {
+export const TableSkeleton = () => {
   return (
     <Paper sx={{ minHeight: 640 }}>
       <Box sx={{ p: 2 }}>
@@ -77,4 +59,4 @@ export function TableSkeleton() {
       </TableFrame>
     </Paper>
   );
-}
+};

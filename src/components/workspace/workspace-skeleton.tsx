@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 /** The driver page in the same sizes, so nothing moves when the shipments arrive. */
-export function WorkspaceSkeleton() {
+export const WorkspaceSkeleton = () => {
   return (
     <Stack spacing={2.5}>
       <Stack spacing={2}>
@@ -54,4 +54,4 @@ export function WorkspaceSkeleton() {
       </Box>
     </Stack>
   );
-}
+};

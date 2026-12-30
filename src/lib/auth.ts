@@ -17,13 +17,13 @@ const MESSAGES: Record<string, string> = {
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
 };
 
-function toAuthUser(user: User | null): AuthUser | null {
+const toAuthUser = (user: User | null): AuthUser | null => {
   const role = getRole(user?.email ?? null);
   return user?.email && role ? { uid: user.uid, email: user.email, role } : null;
-}
+};
 
 /** Throws an Error whose message can be shown to the user. */
-export async function login(email: string, password: string) {
+export const login = async (email: string, password: string) => {
   if (!auth) throw new Error('Firebase is not configured.');
 
   let user: User;
@@ -38,17 +38,17 @@ export async function login(email: string, password: string) {
     await signOut(auth);
     throw new Error('This account does not have access to the console.');
   }
-}
+};
 
-export async function logout() {
+export const logout = async () => {
   if (auth) await signOut(auth);
-}
+};
 
 /** Calls back once with the restored session, then on every login and logout. */
-export function watchAuth(onChange: (user: AuthUser | null) => void) {
+export const watchAuth = (onChange: (user: AuthUser | null) => void) => {
   if (!auth) {
     onChange(null);
     return;
   }
   onAuthStateChanged(auth, (user) => onChange(toAuthUser(user)));
-}
+};

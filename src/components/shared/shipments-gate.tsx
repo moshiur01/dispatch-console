@@ -10,7 +10,7 @@ interface ShipmentsGateProps {
 }
 
 /** Shows the page only when shipments are ready. */
-export function ShipmentsGate({ fallback, children }: ShipmentsGateProps) {
+export const ShipmentsGate = ({ fallback, children }: ShipmentsGateProps) => {
   const { status, error, retry } = useSeedShipments();
 
   if (status === 'failed') {
@@ -37,4 +37,4 @@ export function ShipmentsGate({ fallback, children }: ShipmentsGateProps) {
   }
 
   return children;
-}
+};

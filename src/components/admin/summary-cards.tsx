@@ -25,7 +25,7 @@ const CARDS: { label: string; status: ShipmentStatus | null; icon: typeof Invent
 ];
 
 /** Parcels and cash on delivery by status. A card opens the table with only its own shipments. */
-export function SummaryCards() {
+export const SummaryCards = () => {
   const dispatch = useAppDispatch();
   const shipments = useAppSelector(selectAllShipments);
   const { statuses } = useAppSelector(selectFilters);
@@ -108,4 +108,4 @@ export function SummaryCards() {
       })}
     </Box>
   );
-}
+};

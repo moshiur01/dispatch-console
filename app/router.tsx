@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
-import { GuestOnly, RequireRole } from '@/components/auth/route-guards';
+import { GuestOnly } from '@/components/auth/guest-only';
+import { RequireRole } from '@/components/auth/require-role';
 import { ErrorPage } from '@/components/shared/error-page';
 import Layout from './layout';
 import LoginPage from './login/page';

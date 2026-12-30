@@ -7,10 +7,10 @@ export const HOME_BY_ROLE: Record<UserRole, string> = {
 };
 
 /** Returns null for a Firebase account that has no role in this app. */
-export function getRole(email: string | null): UserRole | null {
+export const getRole = (email: string | null): UserRole | null => {
   const account = DEMO_ACCOUNTS.find(({ email: known }) => known === email?.toLowerCase());
   return account?.role ?? null;
-}
+};
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   admin: 'Dispatch Manager',

@@ -12,15 +12,15 @@ import { formatToday } from '@/lib/format';
 import { ROLE_LABELS } from '@/lib/roles';
 import { TOP_BAR_HEIGHT } from '@/lib/theme';
 
-export function Navbar({ user }: { user: AuthUser }) {
-  async function handleLogout() {
+export const Navbar = ({ user }: { user: AuthUser }) => {
+  const handleLogout = async () => {
     try {
       await logout();
       toast.success('Signed out');
     } catch {
       toast.error('Could not sign out. Please try again.');
     }
-  }
+  };
 
   return (
     <AppBar position="sticky" color="primary" sx={{ zIndex: 'appBar' }}>
@@ -56,4 +56,4 @@ export function Navbar({ user }: { user: AuthUser }) {
       </Toolbar>
     </AppBar>
   );
-}
+};

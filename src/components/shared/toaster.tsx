@@ -5,7 +5,7 @@ import { Toaster as SonnerToaster } from 'sonner';
 import { TOP_BAR_HEIGHT } from '@/lib/theme';
 
 /** Sonner with the fonts and colours of the MUI theme. */
-export function Toaster() {
+export const Toaster = () => {
   const { palette, typography, shape, zIndex } = useTheme();
 
   return (
@@ -38,4 +38,4 @@ export function Toaster() {
       }}
     />
   );
-}
+};

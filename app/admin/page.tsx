@@ -3,7 +3,7 @@ import { DispatchBoard } from '@/components/admin/board/dispatch-board';
 import { SummaryCards } from '@/components/admin/summary-cards';
 import { ShipmentTable } from '@/components/admin/table/shipment-table';
 
-export default function AdminPage() {
+const AdminPage = () => {
   return (
     <Stack spacing={2.5}>
       <SummaryCards />
@@ -11,4 +11,6 @@ export default function AdminPage() {
       <ShipmentTable />
     </Stack>
   );
-}
+};
+
+export default AdminPage;

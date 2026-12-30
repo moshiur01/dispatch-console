@@ -13,7 +13,7 @@ import type { AuthUser } from '@/interface';
 import { ROLE_LABELS } from '@/lib/roles';
 import { SIDEBAR_WIDTH, TINT, TOP_BAR_HEIGHT } from '@/lib/theme';
 
-export function Sidebar({ user }: { user: AuthUser }) {
+export const Sidebar = ({ user }: { user: AuthUser }) => {
   const { hash } = useLocation();
   const links = NAVIGATION[user.role];
   const activeId = hash.slice(1) || links[0].sectionId;
@@ -80,4 +80,4 @@ export function Sidebar({ user }: { user: AuthUser }) {
       </Stack>
     </Box>
   );
-}
+};

@@ -11,7 +11,7 @@ import { authChanged } from '@/store/auth/auth-slice';
 const store = createPersistedStore();
 watchAuth((user) => store.dispatch(authChanged(user)));
 
-export function Providers({ children }: { children: ReactNode }) {
+export const Providers = ({ children }: { children: ReactNode }) => {
   return (
     <Provider store={store}>
       <ThemeProvider theme={theme}>
@@ -21,4 +21,4 @@ export function Providers({ children }: { children: ReactNode }) {
       </ThemeProvider>
     </Provider>
   );
-}
+};

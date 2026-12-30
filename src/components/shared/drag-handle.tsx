@@ -10,7 +10,7 @@ interface DragHandleProps {
   disabled?: boolean;
 }
 
-export function DragHandle({ label, activatorRef, attributes, disabled }: DragHandleProps) {
+export const DragHandle = ({ label, activatorRef, attributes, disabled }: DragHandleProps) => {
   return (
     <IconButton
       {...attributes}
@@ -23,4 +23,4 @@ export function DragHandle({ label, activatorRef, attributes, disabled }: DragHa
       <DragIndicatorIcon fontSize="small" />
     </IconButton>
   );
-}
+};

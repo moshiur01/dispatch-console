@@ -11,7 +11,7 @@ import { selectCities, selectFilters, selectHasFilters } from '@/store/filters/f
 import { filtersChanged, filtersCleared } from '@/store/filters/filters-slice';
 import { FilterSelect } from './filter-select';
 
-export function TableToolbar() {
+export const TableToolbar = () => {
   const dispatch = useAppDispatch();
   const { search, priorities, cities } = useAppSelector(selectFilters);
   const hasFilters = useAppSelector(selectHasFilters);
@@ -72,4 +72,4 @@ export function TableToolbar() {
       {hasFilters && <Button onClick={() => dispatch(filtersCleared())}>Clear filters</Button>}
     </Stack>
   );
-}
+};

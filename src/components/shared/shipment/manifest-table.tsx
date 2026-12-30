@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import type { Shipment } from '@/interface';
 import { formatCurrency } from '@/lib/format';
 
-export function ManifestTable({ shipment }: { shipment: Shipment }) {
+export const ManifestTable = ({ shipment }: { shipment: Shipment }) => {
   return (
     <TableContainer>
       <Table
@@ -47,4 +47,4 @@ export function ManifestTable({ shipment }: { shipment: Shipment }) {
       </Table>
     </TableContainer>
   );
-}
+};

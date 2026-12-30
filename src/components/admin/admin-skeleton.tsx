@@ -7,7 +7,7 @@ import { SUMMARY_GRID } from './summary-grid';
 import { TableSkeleton } from './table/table-skeleton';
 
 /** The admin page in the same sizes, so nothing moves when the shipments arrive. */
-export function AdminSkeleton() {
+export const AdminSkeleton = () => {
   return (
     <Stack spacing={2.5}>
       <Box sx={SUMMARY_GRID}>
@@ -25,4 +25,4 @@ export function AdminSkeleton() {
       <TableSkeleton />
     </Stack>
   );
-}
+};

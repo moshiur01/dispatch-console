@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 
 /** Faint city streets, drawn behind the content of a green panel. */
-export function StreetMap() {
+export const StreetMap = () => {
   return (
     <Box
       component="svg"
@@ -29,4 +29,4 @@ export function StreetMap() {
       />
     </Box>
   );
-}
+};

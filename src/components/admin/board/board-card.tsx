@@ -18,7 +18,15 @@ interface BoardCardProps extends HTMLAttributes<HTMLDivElement> {
   sx?: SxProps;
 }
 
-export function BoardCard({ shipment, ref, handle, chip, children, sx, ...props }: BoardCardProps) {
+export const BoardCard = ({
+  shipment,
+  ref,
+  handle,
+  chip,
+  children,
+  sx,
+  ...props
+}: BoardCardProps) => {
   const { trackingId, recipient } = shipment;
 
   return (
@@ -57,4 +65,4 @@ export function BoardCard({ shipment, ref, handle, chip, children, sx, ...props 
       </Stack>
     </Paper>
   );
-}
+};

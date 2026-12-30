@@ -6,11 +6,11 @@ const FIRST_TRACKING_NUMBER = 1001;
 const INITIAL_ROUTE_LENGTH = 3;
 
 /** Pairs cart N with user N. Extra users (25 users, 20 carts) are left out. */
-export function buildShipments(
+export const buildShipments = (
   users: DummyUser[],
   carts: DummyCart[],
   driverId: string
-): Shipment[] {
+): Shipment[] => {
   return carts.slice(0, users.length).map((cart, index) => {
     const user = users[index];
     const isAssigned = index < INITIAL_ROUTE_LENGTH;
@@ -45,4 +45,4 @@ export function buildShipments(
       driverNote: '',
     };
   });
-}
+};

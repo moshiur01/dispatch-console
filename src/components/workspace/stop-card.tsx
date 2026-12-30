@@ -25,7 +25,7 @@ interface StopCardProps extends HTMLAttributes<HTMLElement> {
   sx?: SxProps;
 }
 
-export function StopCard(props: StopCardProps) {
+export const StopCard = (props: StopCardProps) => {
   const { shipment, isOpen, onToggleItems, onStatusChange, handle, ref, sx, ...rest } = props;
   const { trackingId, recipient, status, priority, routeOrder, driverNote } = shipment;
   const isDelivered = status === 'Delivered';
@@ -135,4 +135,4 @@ export function StopCard(props: StopCardProps) {
       </Collapse>
     </Paper>
   );
-}
+};

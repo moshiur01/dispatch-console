@@ -20,7 +20,7 @@ interface BoardColumnProps {
   children: ReactNode;
 }
 
-export function BoardColumn(props: BoardColumnProps) {
+export const BoardColumn = (props: BoardColumnProps) => {
   const { id, title, subtitle, count, emptyText, slot, children } = props;
   const isDropTarget = slot !== null;
   const { shiftTransition } = useDragMotion();
@@ -98,4 +98,4 @@ export function BoardColumn(props: BoardColumnProps) {
       </Box>
     </Paper>
   );
-}
+};

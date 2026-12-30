@@ -6,7 +6,7 @@ import { LoginForm } from '@/components/auth/login-form';
 import { RoutePreview } from '@/components/auth/route-preview';
 import { Brand } from '@/components/shared/brand';
 
-export default function LoginPage() {
+const LoginPage = () => {
   return (
     <Box
       component="main"
@@ -42,4 +42,6 @@ export default function LoginPage() {
       </Paper>
     </Box>
   );
-}
+};
+
+export default LoginPage;

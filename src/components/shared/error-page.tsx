@@ -3,7 +3,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 /** Shown when a page crashes or its code cannot be downloaded. */
-export function ErrorPage() {
+export const ErrorPage = () => {
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 10, textAlign: 'center' }}>
       <Typography variant="h1">This page could not be shown</Typography>
@@ -15,4 +15,4 @@ export function ErrorPage() {
       </Button>
     </Container>
   );
-}
+};

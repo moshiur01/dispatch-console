@@ -2,7 +2,7 @@ import Chip from '@mui/material/Chip';
 import { PRIORITY_STYLES } from '@/data/shipment-styles';
 import type { ShipmentPriority } from '@/interface';
 
-export function PriorityChip({ priority }: { priority: ShipmentPriority }) {
+export const PriorityChip = ({ priority }: { priority: ShipmentPriority }) => {
   const { color, icon: Icon } = PRIORITY_STYLES[priority];
 
   return (
@@ -19,4 +19,4 @@ export function PriorityChip({ priority }: { priority: ShipmentPriority }) {
       }}
     />
   );
-}
+};

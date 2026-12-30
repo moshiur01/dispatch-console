@@ -1,7 +1,7 @@
 import { KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 
-export function useDragSensors() {
+export const useDragSensors = () => {
   return useSensors(
     // A small distance keeps clicks on the buttons inside a card working.
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
@@ -9,4 +9,4 @@ export function useDragSensors() {
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
-}
+};

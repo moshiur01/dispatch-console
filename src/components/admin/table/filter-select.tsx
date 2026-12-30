@@ -10,7 +10,7 @@ interface FilterSelectProps<T extends string> {
   onChange: (value: T[]) => void;
 }
 
-export function FilterSelect<T extends string>(props: FilterSelectProps<T>) {
+export const FilterSelect = <T extends string>(props: FilterSelectProps<T>) => {
   const { label, options, value, onChange } = props;
 
   return (
@@ -37,4 +37,4 @@ export function FilterSelect<T extends string>(props: FilterSelectProps<T>) {
       ))}
     </TextField>
   );
-}
+};

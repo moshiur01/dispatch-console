@@ -7,7 +7,7 @@ import type { ShipmentsState } from './shipments/shipments-slice';
  */
 export const STORAGE_KEY = `dispatch-console:shipments:v1:${DEMO_DRIVER.id}`;
 
-export function parseShipments(raw: string | null): ShipmentsState | undefined {
+export const parseShipments = (raw: string | null): ShipmentsState | undefined => {
   if (!raw) return undefined;
   try {
     const { ids, entities } = JSON.parse(raw) as Partial<ShipmentsState>;
@@ -17,21 +17,21 @@ export function parseShipments(raw: string | null): ShipmentsState | undefined {
   } catch {
     return undefined;
   }
-}
+};
 
-export function loadShipments(): ShipmentsState | undefined {
+export const loadShipments = (): ShipmentsState | undefined => {
   try {
     return parseShipments(localStorage.getItem(STORAGE_KEY));
   } catch {
     return undefined;
   }
-}
+};
 
-export function saveShipments({ ids, entities }: ShipmentsState) {
+export const saveShipments = ({ ids, entities }: ShipmentsState) => {
   if (ids.length === 0) return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ids, entities }));
   } catch {
     // Storage is full or blocked. The app still works until the page reloads.
   }
-}
+};

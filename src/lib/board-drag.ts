@@ -39,10 +39,10 @@ export const detectBoardCollision: CollisionDetection = (args) => {
 };
 
 /** Where a pool shipment would land in the queue, or null when it is not over the queue. */
-export function getInsertPosition(
+export const getInsertPosition = (
   { active, over }: Pick<DragMoveEvent, 'active' | 'over'>,
   queueIds: string[]
-): number | null {
+): number | null => {
   if (!over || over.id === POOL_ID) return null;
   if (over.id === QUEUE_ID) return queueIds.length;
 
@@ -50,7 +50,7 @@ export function getInsertPosition(
   if (!card) return null;
   const isBelowMiddle = card.top + card.height / 2 > over.rect.top + over.rect.height / 2;
   return queueIds.indexOf(String(over.id)) + (isBelowMiddle ? 1 : 0);
-}
+};
 
 /** Space between two cards, in pixels. */
 export const CARD_GAP = 8;
@@ -63,11 +63,11 @@ export interface DropPreview {
 }
 
 /** Describes a move to the other column. Null while the card is over its own column. */
-export function getDropPreview(
+export const getDropPreview = (
   event: Pick<DragMoveEvent, 'active' | 'over'>,
   poolIds: string[],
   queueIds: string[]
-): DropPreview | null {
+): DropPreview | null => {
   const activeId = String(event.active.id);
   const height = event.active.rect.current.initial?.height ?? 0;
 
@@ -79,20 +79,20 @@ export function getDropPreview(
   // The pool is always sorted by tracking ID.
   const next = poolIds.findIndex((id) => id > activeId);
   return { column: POOL_ID, position: next === -1 ? poolIds.length : next, height };
-}
+};
 
 /**
  * How far a card moves to open the slot in the target column, or to close the space that the
  * dragged card leaves in its own column. The drop then changes the layout to the same positions.
  */
-export function getCardShift(
+export const getCardShift = (
   preview: DropPreview | null,
   column: DropPreview['column'],
   index: number,
   activeIndex: number
-): number {
+): number => {
   if (!preview) return 0;
   const distance = preview.height + CARD_GAP;
   if (preview.column === column) return index >= preview.position ? distance : 0;
   return index > activeIndex ? -distance : 0;
-}
+};

@@ -20,7 +20,7 @@ interface QueueCardProps {
   onUnassign: (trackingId: string) => void;
 }
 
-export const QueueCard = memo(function QueueCard(props: QueueCardProps) {
+export const QueueCard = memo((props: QueueCardProps) => {
   const { shipment, shift, shiftTransition, isLeaving, onUnassign } = props;
   const { sortTransition } = useDragMotion();
   const { trackingId, routeOrder, status } = shipment;

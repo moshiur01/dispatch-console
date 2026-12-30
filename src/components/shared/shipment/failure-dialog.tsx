@@ -18,15 +18,15 @@ interface FailureDialogProps {
 }
 
 /** Mount it only while it is needed, so each report starts with an empty note. */
-export function FailureDialog({ trackingId, onClose, onSave }: FailureDialogProps) {
+export const FailureDialog = ({ trackingId, onClose, onSave }: FailureDialogProps) => {
   const [note, setNote] = useState('');
   const [showError, setShowError] = useState(false);
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!note.trim()) return setShowError(true);
     onSave(note.trim());
-  }
+  };
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="xs">
@@ -73,4 +73,4 @@ export function FailureDialog({ trackingId, onClose, onSave }: FailureDialogProp
       </form>
     </Dialog>
   );
-}
+};

@@ -13,7 +13,7 @@ interface SortableStopProps {
   onStatusChange: (trackingId: string, status: ShipmentStatus) => void;
 }
 
-export const SortableStop = memo(function SortableStop(props: SortableStopProps) {
+export const SortableStop = memo((props: SortableStopProps) => {
   const { trackingId, status } = props.shipment;
   const isDelivered = status === 'Delivered';
   const { sortTransition } = useDragMotion();

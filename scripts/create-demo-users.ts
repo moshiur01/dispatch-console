@@ -10,7 +10,7 @@ if (!VITE_FIREBASE_API_KEY || !VITE_DEMO_ADMIN_PASSWORD || !VITE_DEMO_DRIVER_PAS
   throw new Error('Fill in the Firebase API key and both demo passwords in .env first.');
 }
 
-async function callFirebase(action: string, email: string, password: string) {
+const callFirebase = async (action: string, email: string, password: string) => {
   const response = await fetch(
     `https://identitytoolkit.googleapis.com/v1/accounts:${action}?key=${VITE_FIREBASE_API_KEY}`,
     {
@@ -20,10 +20,10 @@ async function callFirebase(action: string, email: string, password: string) {
     }
   );
   return (await response.json()) as { localId?: string; error?: { message: string } };
-}
+};
 
 /** Returns the user's UID. */
-async function ensureUser(email: string, password: string): Promise<string> {
+const ensureUser = async (email: string, password: string): Promise<string> => {
   let result = await callFirebase('signUp', email, password);
   if (result.error?.message === 'EMAIL_EXISTS') {
     result = await callFirebase('signInWithPassword', email, password);
@@ -31,7 +31,7 @@ async function ensureUser(email: string, password: string): Promise<string> {
   if (!result.localId) throw new Error(`${email}: ${result.error?.message ?? 'unknown error'}`);
   console.log(`Ready: ${email}`);
   return result.localId;
-}
+};
 
 await ensureUser('admin@dispatch.demo', VITE_DEMO_ADMIN_PASSWORD);
 const driverUid = await ensureUser('driver@dispatch.demo', VITE_DEMO_DRIVER_PASSWORD);

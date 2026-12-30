@@ -11,7 +11,7 @@ interface StatCardProps {
   children?: ReactNode;
 }
 
-export function StatCard({ label, value, icon, color, children }: StatCardProps) {
+export const StatCard = ({ label, value, icon, color, children }: StatCardProps) => {
   return (
     <Paper sx={{ p: 2.25, display: 'flex', alignItems: 'center', gap: 1.75 }}>
       <Box
@@ -47,4 +47,4 @@ export function StatCard({ label, value, icon, color, children }: StatCardProps)
       </Box>
     </Paper>
   );
-}
+};

@@ -21,38 +21,38 @@ const initialState: ShipmentsState = shipmentsAdapter.getInitialState({
   seedError: null,
 });
 
-function getRoute(state: ShipmentsState, driverId: string): Shipment[] {
+const getRoute = (state: ShipmentsState, driverId: string): Shipment[] => {
   return Object.values(state.entities)
     .filter((shipment) => shipment.assignedDriverId === driverId)
     .sort((a, b) => a.routeOrder - b.routeOrder);
-}
+};
 
-function renumber(route: Shipment[]) {
+const renumber = (route: Shipment[]) => {
   route.forEach((shipment, index) => {
     shipment.routeOrder = index + 1;
   });
-}
+};
 
-function removeFromRoute(state: ShipmentsState, shipment: Shipment) {
+const removeFromRoute = (state: ShipmentsState, shipment: Shipment) => {
   const previousDriverId = shipment.assignedDriverId;
   shipment.assignedDriverId = null;
   shipment.routeOrder = 0;
   if (previousDriverId) renumber(getRoute(state, previousDriverId));
-}
+};
 
 /** Without a position, the shipment becomes the last stop. */
-function insertIntoRoute(
+const insertIntoRoute = (
   state: ShipmentsState,
   shipment: Shipment,
   driverId: string,
   position?: number
-) {
+) => {
   removeFromRoute(state, shipment);
   const route = getRoute(state, driverId);
   route.splice(position ?? route.length, 0, shipment);
   shipment.assignedDriverId = driverId;
   renumber(route);
-}
+};
 
 const shipmentsSlice = createSlice({
   name: 'shipments',

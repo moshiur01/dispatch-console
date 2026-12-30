@@ -18,7 +18,7 @@ interface InlineSelectProps<T extends string> {
 }
 
 /** A control as wide as its table cell, so the arrows of all rows stand in one line. */
-export function InlineSelect<T extends string>(props: InlineSelectProps<T>) {
+export const InlineSelect = <T extends string>(props: InlineSelectProps<T>) => {
   const { label, value, options, onChange, renderOption, color } = props;
 
   return (
@@ -66,4 +66,4 @@ export function InlineSelect<T extends string>(props: InlineSelectProps<T>) {
       ))}
     </TextField>
   );
-}
+};

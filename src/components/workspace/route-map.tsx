@@ -11,7 +11,7 @@ import { formatAddress, formatName } from '@/lib/format';
 import { selectDriverRoute, selectNextStop } from '@/store/shipments/shipments-selectors';
 
 /** The route as a road. The truck stands at the next stop. */
-export function RouteMap({ driverId }: { driverId: string }) {
+export const RouteMap = ({ driverId }: { driverId: string }) => {
   const route = useAppSelector((state) => selectDriverRoute(state, driverId));
   const nextStop = useAppSelector((state) => selectNextStop(state, driverId));
   const roadRef = useRef<HTMLDivElement>(null);
@@ -118,4 +118,4 @@ export function RouteMap({ driverId }: { driverId: string }) {
       </Box>
     </Paper>
   );
-}
+};

@@ -24,16 +24,16 @@ import { formatAddress, formatCurrency, formatItemCount, formatName } from '@/li
 import { COLUMNS, PINNED_LEFT, PINNED_RIGHT } from './columns';
 import { InlineSelect } from './inline-select';
 
-export const ShipmentRow = memo(function ShipmentRow({ shipment }: { shipment: Shipment }) {
+export const ShipmentRow = memo(({ shipment }: { shipment: Shipment }) => {
   const { assign, unassign, changePriority, changeStatus } = useShipmentActions();
   const [isOpen, setIsOpen] = useState(false);
   const [isReporting, setIsReporting] = useState(false);
   const { trackingId, recipient, items, status, priority, driverNote } = shipment;
   const { address } = recipient;
 
-  function saveStatus(next: ShipmentStatus, note?: string) {
+  const saveStatus = (next: ShipmentStatus, note?: string) => {
     changeStatus(trackingId, next, DEMO_DRIVER.id, note);
-  }
+  };
 
   return (
     <>

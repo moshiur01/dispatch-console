@@ -13,7 +13,7 @@ import { StatusFilter } from './status-filter';
 import { TableFrame } from './table-frame';
 import { TableToolbar } from './table-toolbar';
 
-export function ShipmentTable() {
+export const ShipmentTable = () => {
   const dispatch = useAppDispatch();
   // The table may follow a moment later, so a card dropped on the board lands without a delay.
   const shipments = useDeferredValue(useAppSelector(selectFilteredShipments));
@@ -50,4 +50,4 @@ export function ShipmentTable() {
       )}
     </Paper>
   );
-}
+};

@@ -2,7 +2,7 @@ import Chip from '@mui/material/Chip';
 import { STATUS_COLORS } from '@/data/shipment-styles';
 import type { ShipmentStatus } from '@/interface';
 
-export function StatusChip({ status }: { status: ShipmentStatus }) {
+export const StatusChip = ({ status }: { status: ShipmentStatus }) => {
   return (
     <Chip
       label={status}
@@ -23,4 +23,4 @@ export function StatusChip({ status }: { status: ShipmentStatus }) {
       }}
     />
   );
-}
+};

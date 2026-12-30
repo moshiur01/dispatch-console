@@ -16,7 +16,7 @@ const admin: AuthUser = { uid: 'a', email: 'admin@dispatch.demo', role: 'admin' 
 const driver: AuthUser = { uid: 'd', email: 'driver@dispatch.demo', role: 'user' };
 
 /** Leave user out to simulate a session that is still being checked. */
-function open(path: string, user?: AuthUser | null) {
+const open = (path: string, user?: AuthUser | null) => {
   const store = createStore();
   if (user !== undefined) store.dispatch(authChanged(user));
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -26,7 +26,7 @@ function open(path: string, user?: AuthUser | null) {
     </Provider>
   );
   return { store, path: () => router.state.location.pathname };
-}
+};
 
 beforeEach(() => {
   // Shipments are not part of these tests, so they stay in the loading state.

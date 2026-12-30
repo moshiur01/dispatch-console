@@ -3,7 +3,7 @@ import { TINT } from '@/lib/theme';
 import type { Recipient } from '@/interface';
 
 /** Decorative: the full name always stands next to it. */
-export function RecipientAvatar({ recipient }: { recipient: Recipient }) {
+export const RecipientAvatar = ({ recipient }: { recipient: Recipient }) => {
   return (
     <Avatar
       aria-hidden
@@ -20,4 +20,4 @@ export function RecipientAvatar({ recipient }: { recipient: Recipient }) {
       {recipient.lastName[0]}
     </Avatar>
   );
-}
+};

@@ -12,15 +12,15 @@ const rootReducer = combineReducers({
 
 export type RootState = ReturnType<typeof rootReducer>;
 
-export function createStore(preloadedState?: Partial<RootState>) {
+export const createStore = (preloadedState?: Partial<RootState>) => {
   return configureStore({ reducer: rootReducer, preloadedState });
-}
+};
 
 export type AppStore = ReturnType<typeof createStore>;
 export type AppDispatch = AppStore['dispatch'];
 
 /** Store used by the app: starts from localStorage, saves changes, and follows other tabs. */
-export function createPersistedStore() {
+export const createPersistedStore = () => {
   const saved = loadShipments();
   const store = createStore(saved && { shipments: saved });
 
@@ -40,4 +40,4 @@ export function createPersistedStore() {
   });
 
   return store;
-}
+};

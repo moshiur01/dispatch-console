@@ -16,7 +16,7 @@ import { stopMoved } from '@/store/shipments/shipments-slice';
 import { SortableStop } from './sortable-stop';
 import { StopCard } from './stop-card';
 
-export function RouteList({ driverId }: { driverId: string }) {
+export const RouteList = ({ driverId }: { driverId: string }) => {
   const dispatch = useAppDispatch();
   const { changeStatus } = useShipmentActions();
   const sensors = useDragSensors();
@@ -41,13 +41,13 @@ export function RouteList({ driverId }: { driverId: string }) {
     );
   }, []);
 
-  function handleDragEnd({ active, over }: DragEndEvent) {
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
     setActiveId(null);
     if (!over || over.id === active.id) return;
     dispatch(
       stopMoved({ trackingId: String(active.id), position: stopIds.indexOf(String(over.id)) })
     );
-  }
+  };
 
   if (route.length === 0) {
     return (
@@ -107,4 +107,4 @@ export function RouteList({ driverId }: { driverId: string }) {
       )}
     </>
   );
-}
+};

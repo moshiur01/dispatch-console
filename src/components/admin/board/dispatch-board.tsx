@@ -39,7 +39,7 @@ import { QueueCard } from './queue-card';
 /** dnd-kit has no cancel function, but it always cancels a drag on Escape. */
 const cancelDrag = () => document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape' }));
 
-export function DispatchBoard() {
+export const DispatchBoard = () => {
   const dispatch = useAppDispatch();
   const { assign, unassign } = useShipmentActions();
   const sensors = useDragSensors();
@@ -63,7 +63,7 @@ export function DispatchBoard() {
       ? { top: preview.position * (preview.height + CARD_GAP), height: preview.height }
       : null;
 
-  function handleDragMove(event: DragMoveEvent) {
+  const handleDragMove = (event: DragMoveEvent) => {
     const next = getDropPreview(event, poolIds, queueIds);
     setDrag((current) => {
       // dnd-kit can send one more move after the drop. It must not open the space again.
@@ -73,9 +73,9 @@ export function DispatchBoard() {
       const isSame = preview?.column === next?.column && preview?.position === next?.position;
       return isSame ? current : { ...current, preview: next };
     });
-  }
+  };
 
-  function handleDragEnd(event: DragEndEvent) {
+  const handleDragEnd = (event: DragEndEvent) => {
     setDrag(null);
     const trackingId = String(event.active.id);
     const overId = event.over && String(event.over.id);
@@ -88,7 +88,7 @@ export function DispatchBoard() {
     } else if (overId && overId !== trackingId && queueIds.includes(overId)) {
       dispatch(stopMoved({ trackingId, position: queueIds.indexOf(overId) }));
     }
-  }
+  };
 
   return (
     <DndContext
@@ -172,4 +172,4 @@ export function DispatchBoard() {
       </Box>
     </DndContext>
   );
-}
+};

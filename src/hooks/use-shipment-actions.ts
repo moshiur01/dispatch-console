@@ -12,7 +12,7 @@ import {
 import { useAppStore } from './use-store';
 
 /** Changes a shipment and confirms it with a toast. A new toast replaces the shipment's last one. */
-export function useShipmentActions() {
+export const useShipmentActions = () => {
   const store = useAppStore();
 
   return useMemo(() => {
@@ -67,4 +67,4 @@ export function useShipmentActions() {
       },
     };
   }, [store]);
-}
+};

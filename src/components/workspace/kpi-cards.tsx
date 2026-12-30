@@ -8,7 +8,7 @@ import { useAppSelector } from '@/hooks/use-store';
 import { formatCurrency } from '@/lib/format';
 import { selectDriverKpis } from '@/store/shipments/shipments-selectors';
 
-export function KpiCards({ driverId }: { driverId: string }) {
+export const KpiCards = ({ driverId }: { driverId: string }) => {
   const { assignedStops, completedDeliveries, remainingCod } = useAppSelector((state) =>
     selectDriverKpis(state, driverId)
   );
@@ -49,4 +49,4 @@ export function KpiCards({ driverId }: { driverId: string }) {
       />
     </Box>
   );
-}
+};

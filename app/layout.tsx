@@ -12,7 +12,7 @@ import { PAGE_HEADERS } from '@/data/navigation';
 import { useAppSelector } from '@/hooks/use-store';
 import { selectCurrentUser } from '@/store/auth/auth-selectors';
 
-export default function Layout() {
+const Layout = () => {
   const user = useAppSelector(selectCurrentUser);
   if (!user) return null;
 
@@ -41,4 +41,6 @@ export default function Layout() {
       </Box>
     </>
   );
-}
+};
+
+export default Layout;

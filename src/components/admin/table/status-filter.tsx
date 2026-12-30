@@ -9,18 +9,18 @@ import { filtersChanged } from '@/store/filters/filters-slice';
 import { selectAllShipments, selectStatusCounts } from '@/store/shipments/shipments-selectors';
 
 /** "All" clears the filter. The other chips switch on and off, so several can be active. */
-export function StatusFilter() {
+export const StatusFilter = () => {
   const dispatch = useAppDispatch();
   const { statuses } = useAppSelector(selectFilters);
   const total = useAppSelector(selectAllShipments).length;
   const counts = useAppSelector(selectStatusCounts);
 
-  function toggle(status: ShipmentStatus) {
+  const toggle = (status: ShipmentStatus) => {
     const next = statuses.includes(status)
       ? statuses.filter((selected) => selected !== status)
       : [...statuses, status];
     dispatch(filtersChanged({ statuses: next }));
-  }
+  };
 
   const chips = [
     {
@@ -55,4 +55,4 @@ export function StatusFilter() {
       ))}
     </Stack>
   );
-}
+};
