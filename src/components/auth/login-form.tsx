@@ -9,30 +9,17 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import { toast } from 'sonner';
+import { flattenError } from 'zod';
 import type { DemoAccount } from '@/interface';
 import { isAuthConfigured, login } from '@/lib/auth';
+import { loginSchema, type LoginErrors } from '@/lib/schemas';
 import { DemoCredentials } from './demo-credentials';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-interface FieldErrors {
-  email?: string;
-  password?: string;
-}
-
-const validate = (email: string, password: string): FieldErrors => {
-  const errors: FieldErrors = {};
-  if (!email) errors.email = 'Enter your email';
-  else if (!EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email, like name@company.com';
-  if (!password) errors.password = 'Enter your password';
-  return errors;
-};
 
 export const LoginForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [fieldErrors, setFieldErrors] = useState<LoginErrors>({});
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -47,17 +34,19 @@ export const LoginForm = () => {
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmedEmail = email.trim();
-    const errors = validate(trimmedEmail, password);
-    setFieldErrors(errors);
     setFormError('');
-    if (errors.email) return emailRef.current?.focus();
-    if (errors.password) return passwordRef.current?.focus();
+    const result = loginSchema.safeParse({ email, password });
+    if (!result.success) {
+      const errors = flattenError(result.error).fieldErrors;
+      setFieldErrors(errors);
+      (errors.email ? emailRef : passwordRef).current?.focus();
+      return;
+    }
 
     setIsSubmitting(true);
     try {
-      await login(trimmedEmail, password);
-      toast.success('Signed in', { description: trimmedEmail });
+      await login(result.data.email, result.data.password);
+      toast.success('Signed in', { description: result.data.email });
     } catch (error) {
       setFormError((error as Error).message);
     } finally {
@@ -84,7 +73,7 @@ export const LoginForm = () => {
           setFieldErrors((errors) => ({ ...errors, email: undefined }));
         }}
         error={Boolean(fieldErrors.email)}
-        helperText={fieldErrors.email}
+        helperText={fieldErrors.email?.[0]}
         disabled={isSubmitting}
         inputRef={emailRef}
         fullWidth
@@ -99,7 +88,7 @@ export const LoginForm = () => {
           setFieldErrors((errors) => ({ ...errors, password: undefined }));
         }}
         error={Boolean(fieldErrors.password)}
-        helperText={fieldErrors.password}
+        helperText={fieldErrors.password?.[0]}
         disabled={isSubmitting}
         inputRef={passwordRef}
         fullWidth

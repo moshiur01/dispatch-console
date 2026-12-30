@@ -57,7 +57,7 @@ Then open http://localhost:5173.
 
 ## Stack
 
-React 19, TypeScript, Vite, Material UI, Redux Toolkit, React Router, Firebase Authentication, dnd-kit, Sonner and Vitest.
+React 19, TypeScript, Vite, Material UI, Redux Toolkit, React Router, Firebase Authentication, dnd-kit, Zod, Sonner and Vitest.
 
 ## Structure
 
@@ -69,7 +69,7 @@ src/
   data/         Fixed values: demo accounts, statuses, priorities
   hooks/        Typed Redux hooks, seeding, drag sensors
   interface/    TypeScript types
-  lib/          Firebase, DummyJSON, formatting, drag calculations, theme
+  lib/          Firebase, DummyJSON, form schemas, formatting, drag calculations, theme
   store/        Redux slices, selectors, seeding thunk, persistence
 ```
 

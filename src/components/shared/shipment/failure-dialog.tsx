@@ -8,8 +8,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import { FAILURE_REASONS } from '@/data/shipment-options';
-
-const MAX_LENGTH = 200;
+import { failureNoteSchema, NOTE_MAX_LENGTH } from '@/lib/schemas';
 
 interface FailureDialogProps {
   trackingId: string;
@@ -19,12 +18,13 @@ interface FailureDialogProps {
 
 export const FailureDialog = ({ trackingId, onClose, onSave }: FailureDialogProps) => {
   const [note, setNote] = useState('');
-  const [showError, setShowError] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!note.trim()) return setShowError(true);
-    onSave(note.trim());
+    const result = failureNoteSchema.safeParse(note);
+    if (result.success) onSave(result.data);
+    else setError(result.error.issues[0].message);
   };
 
   return (
@@ -40,7 +40,7 @@ export const FailureDialog = ({ trackingId, onClose, onSave }: FailureDialogProp
                 variant="outlined"
                 onClick={() => {
                   setNote(reason);
-                  setShowError(false);
+                  setError('');
                 }}
               />
             ))}
@@ -54,13 +54,11 @@ export const FailureDialog = ({ trackingId, onClose, onSave }: FailureDialogProp
             value={note}
             onChange={(event) => {
               setNote(event.target.value);
-              setShowError(false);
+              setError('');
             }}
-            error={showError}
-            helperText={
-              showError ? 'Enter a reason for the failure' : `${note.length}/${MAX_LENGTH}`
-            }
-            slotProps={{ htmlInput: { maxLength: MAX_LENGTH } }}
+            error={Boolean(error)}
+            helperText={error || `${note.length}/${NOTE_MAX_LENGTH}`}
+            slotProps={{ htmlInput: { maxLength: NOTE_MAX_LENGTH } }}
           />
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2.5 }}>
