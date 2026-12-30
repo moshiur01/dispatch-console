@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -24,7 +24,19 @@ export function BoardColumn(props: BoardColumnProps) {
   const { id, title, subtitle, count, emptyText, slot, children } = props;
   const isDropTarget = slot !== null;
   const { shiftTransition } = useDragMotion();
-  const { setNodeRef } = useDroppable({ id });
+  const { setNodeRef, node } = useDroppable({ id });
+
+  // The pool keeps its own order, so the free space can be far down the list. Scroll to it.
+  useEffect(() => {
+    const list = node.current;
+    if (!list || !slot) return;
+    const bottom = slot.top + slot.height + 2 * CARD_GAP;
+    if (slot.top < list.scrollTop) list.scrollTop = slot.top;
+    else if (bottom > list.scrollTop + list.clientHeight)
+      list.scrollTop = bottom - list.clientHeight;
+    // Only when the card enters the column. After that, the person controls the scroll.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDropTarget]);
 
   return (
     <Paper component="section" aria-label={title} sx={{ p: 2, minWidth: 0 }}>

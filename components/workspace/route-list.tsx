@@ -7,7 +7,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { DragHandle } from '@/components/shared/drag-handle';
 import { FailureDialog } from '@/components/shared/shipment/failure-dialog';
-import { useDragMotion } from '@/hooks/use-drag-motion';
 import { useDragSensors } from '@/hooks/use-drag-sensors';
 import { useShipmentActions } from '@/hooks/use-shipment-actions';
 import { useAppDispatch, useAppSelector } from '@/hooks/use-store';
@@ -25,7 +24,6 @@ export function RouteList({ driverId }: { driverId: string }) {
   const [failingId, setFailingId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [openIds, setOpenIds] = useState<string[]>([]);
-  const { dropAnimation } = useDragMotion();
   const activeStop = route.find(({ trackingId }) => trackingId === activeId);
   const stopIds = route.map(({ trackingId }) => trackingId);
 
@@ -85,7 +83,7 @@ export function RouteList({ driverId }: { driverId: string }) {
             ))}
           </Stack>
         </SortableContext>
-        <DragOverlay dropAnimation={dropAnimation}>
+        <DragOverlay dropAnimation={null}>
           {activeStop && (
             <StopCard
               shipment={activeStop}

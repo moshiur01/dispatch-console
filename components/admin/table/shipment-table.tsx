@@ -1,3 +1,4 @@
+import { useDeferredValue } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
@@ -14,7 +15,8 @@ import { TableToolbar } from './table-toolbar';
 
 export function ShipmentTable() {
   const dispatch = useAppDispatch();
-  const shipments = useAppSelector(selectFilteredShipments);
+  // The table may follow a moment later, so a card dropped on the board lands without a delay.
+  const shipments = useDeferredValue(useAppSelector(selectFilteredShipments));
   const total = useAppSelector(selectAllShipments).length;
 
   return (

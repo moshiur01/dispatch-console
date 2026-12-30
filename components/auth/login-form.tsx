@@ -3,6 +3,7 @@ import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
@@ -123,8 +124,8 @@ export function LoginForm() {
         type="submit"
         variant="contained"
         size="large"
-        loading={isSubmitting}
-        loadingPosition="start"
+        disabled={isSubmitting}
+        startIcon={isSubmitting && <CircularProgress size={18} color="inherit" />}
       >
         {isSubmitting ? 'Signing in…' : 'Sign in'}
       </Button>

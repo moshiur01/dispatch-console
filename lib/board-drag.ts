@@ -4,10 +4,25 @@ import {
   rectIntersection,
   type CollisionDetection,
   type DragMoveEvent,
+  type Modifier,
 } from '@dnd-kit/core';
 
 export const POOL_ID = 'pool';
 export const QUEUE_ID = 'queue';
+export const BOARD_ID = 'board';
+
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+/** Stops the dragged card at the edges of the board. */
+export const keepInsideBoard: Modifier = ({ transform, draggingNodeRect: card }) => {
+  const board = document.getElementById(BOARD_ID)?.getBoundingClientRect();
+  if (!board || !card) return transform;
+  return {
+    ...transform,
+    x: clamp(transform.x, board.left - card.left, board.right - card.right),
+    y: clamp(transform.y, board.top - card.top, board.bottom - card.bottom),
+  };
+};
 
 /** First finds the column under the pointer. Inside the queue, it then finds the nearest stop. */
 export const detectBoardCollision: CollisionDetection = (args) => {
