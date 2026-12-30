@@ -40,7 +40,6 @@ const removeFromRoute = (state: ShipmentsState, shipment: Shipment) => {
   if (previousDriverId) renumber(getRoute(state, previousDriverId));
 };
 
-/** Without a position, the shipment becomes the last stop. */
 const insertIntoRoute = (
   state: ShipmentsState,
   shipment: Shipment,
@@ -85,7 +84,6 @@ const shipmentsSlice = createSlice({
       insertIntoRoute(state, shipment, shipment.assignedDriverId, position);
     },
 
-    /** driverId is only used when an unassigned shipment gets a status that needs a driver. */
     statusChanged(
       state,
       action: PayloadAction<{
@@ -116,7 +114,6 @@ const shipmentsSlice = createSlice({
       if (shipment) shipment.priority = action.payload.priority;
     },
 
-    /** Another browser tab saved newer data. */
     shipmentsSynced: (_state, action: PayloadAction<ShipmentsState>) => action.payload,
   },
   extraReducers: (builder) => {

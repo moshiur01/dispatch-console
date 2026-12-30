@@ -9,13 +9,11 @@ import { TINT } from '@/lib/theme';
 import { COLUMNS, PINNED_LEFT, PINNED_RIGHT, TABLE_WIDTH } from './columns';
 
 const getPinnedStyle = (index: number) => {
-  // Header cells sit above the pinned body cells.
   if (index === 0) return { ...PINNED_LEFT, zIndex: 3 };
   if (index === COLUMNS.length - 1) return { ...PINNED_RIGHT, zIndex: 3 };
   return {};
 };
 
-/** The scroll area, column widths and header. The real rows and the loading rows share it. */
 export const TableFrame = ({ children }: { children: ReactNode }) => {
   return (
     <TableContainer
@@ -35,7 +33,6 @@ export const TableFrame = ({ children }: { children: ReactNode }) => {
           tableLayout: 'fixed',
           width: '100%',
           minWidth: TABLE_WIDTH,
-          // Column lines, only for the main rows and not for the expanded details.
           '& > thead th:not(:last-of-type), & > tbody > tr > td:not(:last-of-type)': {
             borderRight: '1px solid',
             borderRightColor: 'divider',

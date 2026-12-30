@@ -22,7 +22,6 @@ const callFirebase = async (action: string, email: string, password: string) => 
   return (await response.json()) as { localId?: string; error?: { message: string } };
 };
 
-/** Returns the user's UID. */
 const ensureUser = async (email: string, password: string): Promise<string> => {
   let result = await callFirebase('signUp', email, password);
   if (result.error?.message === 'EMAIL_EXISTS') {

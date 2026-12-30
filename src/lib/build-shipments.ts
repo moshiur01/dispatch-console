@@ -2,10 +2,8 @@ import { SHIPMENT_PRIORITIES } from '@/data/shipment-options';
 import type { DummyCart, DummyUser, Shipment } from '@/interface';
 
 const FIRST_TRACKING_NUMBER = 1001;
-/** The driver starts with a few stops, so /workspace is not empty on the first visit. */
 const INITIAL_ROUTE_LENGTH = 3;
 
-/** Pairs cart N with user N. Extra users (25 users, 20 carts) are left out. */
 export const buildShipments = (
   users: DummyUser[],
   carts: DummyCart[],

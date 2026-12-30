@@ -2,7 +2,6 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { ShipmentPriority, ShipmentStatus } from '@/interface';
 import { authChanged } from '@/store/auth/auth-slice';
 
-/** An empty list means "show all". */
 export interface FiltersState {
   search: string;
   statuses: ShipmentStatus[];

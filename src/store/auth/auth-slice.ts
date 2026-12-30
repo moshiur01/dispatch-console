@@ -2,7 +2,6 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { AuthUser } from '@/interface';
 
 export interface AuthState {
-  /** True until Firebase has reported whether a session exists. */
   isChecking: boolean;
   user: AuthUser | null;
 }

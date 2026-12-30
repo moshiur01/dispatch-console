@@ -6,7 +6,6 @@ interface TruncatedTextProps extends Omit<TypographyProps, 'children'> {
   children: string;
 }
 
-/** One line of text. The tooltip appears only when the text is really cut off. */
 export const TruncatedText = ({ children, ...props }: TruncatedTextProps) => {
   const [isOpen, setIsOpen] = useState(false);
 

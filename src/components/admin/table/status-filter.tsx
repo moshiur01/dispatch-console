@@ -8,7 +8,6 @@ import { selectFilters } from '@/store/filters/filters-selectors';
 import { filtersChanged } from '@/store/filters/filters-slice';
 import { selectAllShipments, selectStatusCounts } from '@/store/shipments/shipments-selectors';
 
-/** "All" clears the filter. The other chips switch on and off, so several can be active. */
 export const StatusFilter = () => {
   const dispatch = useAppDispatch();
   const { statuses } = useAppSelector(selectFilters);

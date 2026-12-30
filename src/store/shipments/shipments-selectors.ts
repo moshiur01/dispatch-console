@@ -33,7 +33,6 @@ export const selectDriverRoute = createSelector(
       .sort((a, b) => a.routeOrder - b.routeOrder)
 );
 
-/** The first stop that still has to be delivered. */
 export const selectNextStop = createSelector([selectDriverRoute], (route) =>
   route.find((shipment) => shipment.status === 'Out for Delivery')
 );

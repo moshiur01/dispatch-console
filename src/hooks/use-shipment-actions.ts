@@ -11,7 +11,6 @@ import {
 } from '@/store/shipments/shipments-slice';
 import { useAppStore } from './use-store';
 
-/** Changes a shipment and confirms it with a toast. A new toast replaces the shipment's last one. */
 export const useShipmentActions = () => {
   const store = useAppStore();
 

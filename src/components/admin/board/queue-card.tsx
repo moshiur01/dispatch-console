@@ -15,7 +15,6 @@ interface QueueCardProps {
   shipment: Shipment;
   shift: number;
   shiftTransition?: string;
-  /** The card is over the other column, so its old place closes. */
   isLeaving: boolean;
   onUnassign: (trackingId: string) => void;
 }

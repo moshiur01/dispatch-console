@@ -144,14 +144,12 @@ export const ShipmentRow = memo(({ shipment }: { shipment: Shipment }) => {
       <TableRow>
         <TableCell colSpan={COLUMNS.length} sx={{ p: 0 }}>
           <Collapse in={isOpen} unmountOnExit>
-            {/* Stays in view while the table scrolls sideways. cqw is the visible table width. */}
             <Box
               sx={{
                 position: 'sticky',
                 left: 0,
                 width: '100cqw',
                 maxWidth: 760,
-                // Lines up with the tracking ID above.
                 pl: 5.5,
                 pr: 2,
                 py: 2,

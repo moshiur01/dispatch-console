@@ -4,7 +4,6 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 
-/** The chip inside the control or a menu row shows only its text and mark. */
 const PLAIN_CHIP = { cursor: 'inherit', border: 0, bgcolor: 'transparent' };
 
 interface InlineSelectProps<T extends string> {
@@ -13,11 +12,9 @@ interface InlineSelectProps<T extends string> {
   options: T[];
   onChange: (value: T) => void;
   renderOption: (value: T) => ReactNode;
-  /** Fills the control with a light shade of this colour. Without it, the control has a border. */
   color?: string;
 }
 
-/** A control as wide as its table cell, so the arrows of all rows stand in one line. */
 export const InlineSelect = <T extends string>(props: InlineSelectProps<T>) => {
   const { label, value, options, onChange, renderOption, color } = props;
 

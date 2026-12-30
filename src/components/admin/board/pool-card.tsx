@@ -12,7 +12,6 @@ interface PoolCardProps {
   shipment: Shipment;
   shift: number;
   shiftTransition?: string;
-  /** The card is over the other column, so its old place closes. */
   isLeaving: boolean;
   onAssign: (trackingId: string) => void;
 }

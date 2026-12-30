@@ -6,7 +6,6 @@ import { BoardSkeleton } from './board/board-skeleton';
 import { SUMMARY_GRID } from './summary-grid';
 import { TableSkeleton } from './table/table-skeleton';
 
-/** The admin page in the same sizes, so nothing moves when the shipments arrive. */
 export const AdminSkeleton = () => {
   return (
     <Stack spacing={2.5}>

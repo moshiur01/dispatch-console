@@ -3,7 +3,6 @@ import { createTheme } from '@mui/material/styles';
 export const SIDEBAR_WIDTH = 232;
 export const TOP_BAR_HEIGHT = 64;
 
-/** Light shades of the brand green, plus the cool grey of the table header. */
 export const TINT = {
   hover: '#f1f9f5',
   selected: '#d9f0e4',
@@ -52,7 +51,6 @@ export const theme = createTheme({
         },
       },
     },
-    // The same corners as the inputs and buttons, not the fully round MUI chips.
     MuiChip: { styleOverrides: { root: { borderRadius: 10 }, sizeSmall: { borderRadius: 7 } } },
     MuiSkeleton: {
       defaultProps: { animation: 'wave' },

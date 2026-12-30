@@ -20,7 +20,6 @@ export const ShipmentTable = () => {
   const total = useAppSelector(selectAllShipments).length;
 
   return (
-    // The minimum height keeps the page from jumping while a search shortens the table.
     <Paper id="shipments" component="section" aria-label="All shipments" sx={{ minHeight: 640 }}>
       <Box sx={{ p: 2 }}>
         <Typography variant="h2">All shipments</Typography>

@@ -4,7 +4,6 @@ import IconButton from '@mui/material/IconButton';
 
 interface DragHandleProps {
   label: string;
-  /** The keyboard starts a drag from here. The mouse and touch can grab the whole card. */
   activatorRef?: (element: HTMLElement | null) => void;
   attributes?: DraggableAttributes;
   disabled?: boolean;

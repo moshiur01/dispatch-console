@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -15,28 +15,17 @@ interface BoardColumnProps {
   subtitle: string;
   count: number;
   emptyText: string;
-  /** The free space that shows where the dragged card will land. */
   slot: { top: number; height: number } | null;
   children: ReactNode;
 }
+
+const scrollIntoList = (slot: HTMLDivElement | null) => slot?.scrollIntoView({ block: 'nearest' });
 
 export const BoardColumn = (props: BoardColumnProps) => {
   const { id, title, subtitle, count, emptyText, slot, children } = props;
   const isDropTarget = slot !== null;
   const { shiftTransition } = useDragMotion();
-  const { setNodeRef, node } = useDroppable({ id });
-
-  // The pool keeps its own order, so the free space can be far down the list. Scroll to it.
-  useEffect(() => {
-    const list = node.current;
-    if (!list || !slot) return;
-    const bottom = slot.top + slot.height + 2 * CARD_GAP;
-    if (slot.top < list.scrollTop) list.scrollTop = slot.top;
-    else if (bottom > list.scrollTop + list.clientHeight)
-      list.scrollTop = bottom - list.clientHeight;
-    // Only when the card enters the column. After that, the person controls the scroll.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDropTarget]);
+  const { setNodeRef } = useDroppable({ id });
 
   return (
     <Paper component="section" aria-label={title} sx={{ p: 2, minWidth: 0 }}>
@@ -78,8 +67,10 @@ export const BoardColumn = (props: BoardColumnProps) => {
         <Box sx={{ position: 'relative' }}>
           {slot && (
             <Box
+              ref={scrollIntoList}
               aria-hidden
               sx={{
+                scrollMarginBlock: `${CARD_GAP}px`,
                 position: 'absolute',
                 insetInline: 0,
                 top: 0,

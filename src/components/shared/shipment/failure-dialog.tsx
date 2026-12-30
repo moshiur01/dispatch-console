@@ -17,7 +17,6 @@ interface FailureDialogProps {
   onSave: (note: string) => void;
 }
 
-/** Mount it only while it is needed, so each report starts with an empty note. */
 export const FailureDialog = ({ trackingId, onClose, onSave }: FailureDialogProps) => {
   const [note, setNote] = useState('');
   const [showError, setShowError] = useState(false);

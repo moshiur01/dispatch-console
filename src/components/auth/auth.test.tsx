@@ -15,7 +15,6 @@ vi.mock('@/lib/auth', () => ({ isAuthConfigured: true, login: vi.fn(), logout: v
 const admin: AuthUser = { uid: 'a', email: 'admin@dispatch.demo', role: 'admin' };
 const driver: AuthUser = { uid: 'd', email: 'driver@dispatch.demo', role: 'user' };
 
-/** Leave user out to simulate a session that is still being checked. */
 const open = (path: string, user?: AuthUser | null) => {
   const store = createStore();
   if (user !== undefined) store.dispatch(authChanged(user));
@@ -29,7 +28,6 @@ const open = (path: string, user?: AuthUser | null) => {
 };
 
 beforeEach(() => {
-  // Shipments are not part of these tests, so they stay in the loading state.
   vi.stubGlobal('fetch', () => new Promise(() => {}));
 });
 

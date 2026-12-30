@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-/** `onDark` is the version for the green bar. */
 export const Brand = ({ onDark = false }: { onDark?: boolean }) => {
   return (
     <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>

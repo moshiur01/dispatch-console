@@ -56,7 +56,6 @@ export const LoginForm = () => {
 
     setIsSubmitting(true);
     try {
-      // On success the auth state changes and GuestOnly redirects to the right page.
       await login(trimmedEmail, password);
       toast.success('Signed in', { description: trimmedEmail });
     } catch (error) {

@@ -24,7 +24,6 @@ const CARDS: { label: string; status: ShipmentStatus | null; icon: typeof Invent
   { label: 'Failed', status: 'Failed', icon: FailedIcon },
 ];
 
-/** Parcels and cash on delivery by status. A card opens the table with only its own shipments. */
 export const SummaryCards = () => {
   const dispatch = useAppDispatch();
   const shipments = useAppSelector(selectAllShipments);

@@ -4,14 +4,12 @@ import { useTheme } from '@mui/material/styles';
 import { Toaster as SonnerToaster } from 'sonner';
 import { TOP_BAR_HEIGHT } from '@/lib/theme';
 
-/** Sonner with the fonts and colours of the MUI theme. */
 export const Toaster = () => {
   const { palette, typography, shape, zIndex } = useTheme();
 
   return (
     <SonnerToaster
       position="top-right"
-      // Below the top bar, so a toast never covers the Log out button.
       offset={{ top: TOP_BAR_HEIGHT + 12, right: 24 }}
       mobileOffset={{ top: 68 }}
       icons={{

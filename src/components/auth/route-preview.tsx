@@ -12,7 +12,6 @@ const STOPS: { name: string; status: ShipmentStatus }[] = [
   { name: 'Sophia Brown', status: 'Unassigned' },
 ];
 
-/** The picture beside the login form, for wide screens only. */
 export const RoutePreview = () => {
   return (
     <Stack

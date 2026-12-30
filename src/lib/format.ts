@@ -11,7 +11,6 @@ const compactCurrency = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 1,
 });
 
-/** 345886.58 becomes $345.9K. */
 export const formatCompactCurrency = (amount: number) => compactCurrency.format(amount);
 
 export const formatName = ({ firstName, lastName }: Recipient) => `${firstName} ${lastName}`;

@@ -1,4 +1,3 @@
-/** On phones the first card takes the full row, so the other four make two even rows. */
 export const SUMMARY_GRID = {
   display: 'grid',
   gap: { xs: 1.5, sm: 2 },

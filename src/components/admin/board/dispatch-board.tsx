@@ -69,7 +69,6 @@ export const DispatchBoard = () => {
       // dnd-kit can send one more move after the drop. It must not open the space again.
       if (!current) return null;
       const { preview } = current;
-      // Keep the same object when nothing changed, so the cards do not render on every pixel.
       const isSame = preview?.column === next?.column && preview?.position === next?.position;
       return isSame ? current : { ...current, preview: next };
     });
@@ -153,7 +152,6 @@ export const DispatchBoard = () => {
           </SortableContext>
         </BoardColumn>
 
-        {/* No drop animation: the space is already open, so the card just lands in it. */}
         <DragOverlay dropAnimation={null}>
           {activeShipment && (
             <BoardCard

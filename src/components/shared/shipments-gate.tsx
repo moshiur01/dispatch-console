@@ -4,12 +4,10 @@ import Button from '@mui/material/Button';
 import { useSeedShipments } from '@/hooks/use-seed-shipments';
 
 interface ShipmentsGateProps {
-  /** Shown while the shipments load. */
   fallback: ReactNode;
   children: ReactNode;
 }
 
-/** Shows the page only when shipments are ready. */
 export const ShipmentsGate = ({ fallback, children }: ShipmentsGateProps) => {
   const { status, error, retry } = useSeedShipments();
 

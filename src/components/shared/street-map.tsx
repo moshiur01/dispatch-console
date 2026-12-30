@@ -1,6 +1,5 @@
 import Box from '@mui/material/Box';
 
-/** Faint city streets, drawn behind the content of a green panel. */
 export const StreetMap = () => {
   return (
     <Box

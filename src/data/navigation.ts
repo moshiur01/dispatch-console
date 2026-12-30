@@ -4,7 +4,6 @@ import TableIcon from '@mui/icons-material/TableRowsOutlined';
 import RouteIcon from '@mui/icons-material/RouteOutlined';
 import type { UserRole } from '@/interface';
 
-/** Each role has one page, so the links jump to the sections of that page. */
 export const NAVIGATION: Record<
   UserRole,
   { label: string; sectionId: string; icon: typeof DashboardIcon }[]

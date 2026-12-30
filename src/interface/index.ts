@@ -45,7 +45,6 @@ export interface Driver {
   email: string;
 }
 
-/** The parts of the DummyJSON responses that this app reads. */
 export interface DummyUser {
   id: number;
   firstName: string;

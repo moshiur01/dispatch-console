@@ -27,7 +27,6 @@ export const routes: RouteObject[] = [
       { element: <Layout />, children: [{ path: '/workspace', element: <WorkspacePage /> }] },
     ],
   },
-  // GuestOnly sends signed-in users from /login to their own page.
   { path: '*', element: <Navigate to="/login" replace /> },
 ];
 

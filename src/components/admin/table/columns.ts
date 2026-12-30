@@ -21,7 +21,6 @@ export const PINNED_LEFT = {
   bgcolor: 'background.paper',
 } as const;
 
-/** On phones two fixed columns would cover the table, so only the left one stays. */
 export const PINNED_RIGHT = {
   position: { xs: 'static', sm: 'sticky' },
   right: 0,

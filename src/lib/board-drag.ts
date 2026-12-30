@@ -13,7 +13,6 @@ export const BOARD_ID = 'board';
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
-/** Stops the dragged card at the edges of the board. */
 export const keepInsideBoard: Modifier = ({ transform, draggingNodeRect: card }) => {
   const board = document.getElementById(BOARD_ID)?.getBoundingClientRect();
   if (!board || !card) return transform;
@@ -24,7 +23,6 @@ export const keepInsideBoard: Modifier = ({ transform, draggingNodeRect: card })
   };
 };
 
-/** First finds the column under the pointer. Inside the queue, it then finds the nearest stop. */
 export const detectBoardCollision: CollisionDetection = (args) => {
   const columns = args.droppableContainers.filter(({ id }) => id === POOL_ID || id === QUEUE_ID);
   const columnArgs = { ...args, droppableContainers: columns };
@@ -38,7 +36,6 @@ export const detectBoardCollision: CollisionDetection = (args) => {
   return nearest.length > 0 ? nearest : [column];
 };
 
-/** Where a pool shipment would land in the queue, or null when it is not over the queue. */
 export const getInsertPosition = (
   { active, over }: Pick<DragMoveEvent, 'active' | 'over'>,
   queueIds: string[]
@@ -52,17 +49,14 @@ export const getInsertPosition = (
   return queueIds.indexOf(String(over.id)) + (isBelowMiddle ? 1 : 0);
 };
 
-/** Space between two cards, in pixels. */
 export const CARD_GAP = 8;
 
 export interface DropPreview {
   column: typeof POOL_ID | typeof QUEUE_ID;
   position: number;
-  /** Height of the dragged card. */
   height: number;
 }
 
-/** Describes a move to the other column. Null while the card is over its own column. */
 export const getDropPreview = (
   event: Pick<DragMoveEvent, 'active' | 'over'>,
   poolIds: string[],
@@ -76,15 +70,10 @@ export const getDropPreview = (
     return position === null ? null : { column: QUEUE_ID, position, height };
   }
   if (event.over?.id !== POOL_ID) return null;
-  // The pool is always sorted by tracking ID.
   const next = poolIds.findIndex((id) => id > activeId);
   return { column: POOL_ID, position: next === -1 ? poolIds.length : next, height };
 };
 
-/**
- * How far a card moves to open the slot in the target column, or to close the space that the
- * dragged card leaves in its own column. The drop then changes the layout to the same positions.
- */
 export const getCardShift = (
   preview: DropPreview | null,
   column: DropPreview['column'],

@@ -26,7 +26,6 @@ const Layout = () => {
         <Container
           component="main"
           maxWidth={false}
-          // Keeps a section title visible below the sticky bar after a jump from the sidebar.
           sx={{ flex: 1, minWidth: 0, maxWidth: 1760, py: 3, '& [id]': { scrollMarginTop: 84 } }}
         >
           <Box id="overview" sx={{ mb: 2 }}>

@@ -10,14 +10,12 @@ import { useAppSelector } from '@/hooks/use-store';
 import { formatAddress, formatName } from '@/lib/format';
 import { selectDriverRoute, selectNextStop } from '@/store/shipments/shipments-selectors';
 
-/** The route as a road. The truck stands at the next stop. */
 export const RouteMap = ({ driverId }: { driverId: string }) => {
   const route = useAppSelector((state) => selectDriverRoute(state, driverId));
   const nextStop = useAppSelector((state) => selectNextStop(state, driverId));
   const roadRef = useRef<HTMLDivElement>(null);
   const nextIndex = route.findIndex(({ trackingId }) => trackingId === nextStop?.trackingId);
 
-  // A long route scrolls sideways, so bring the truck into view when it moves on.
   useEffect(() => {
     const road = roadRef.current;
     const stop = road?.children[nextIndex] as HTMLElement | undefined;
@@ -49,7 +47,6 @@ export const RouteMap = ({ driverId }: { driverId: string }) => {
         {nextStop && <Typography>{formatAddress(nextStop.recipient.address)}</Typography>}
       </Box>
 
-      {/* The list below has the same stops with their details, so this picture is not read out. */}
       <Box
         ref={roadRef}
         aria-hidden
@@ -78,7 +75,6 @@ export const RouteMap = ({ driverId }: { driverId: string }) => {
                 justifyItems: 'center',
                 alignContent: 'start',
                 gap: 0.5,
-                // The road from this stop to the one after it.
                 '&::after': {
                   content: index === route.length - 1 ? 'none' : '""',
                   position: 'absolute',

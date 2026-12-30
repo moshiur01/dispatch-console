@@ -6,7 +6,6 @@ export const HOME_BY_ROLE: Record<UserRole, string> = {
   user: '/workspace',
 };
 
-/** Returns null for a Firebase account that has no role in this app. */
 export const getRole = (email: string | null): UserRole | null => {
   const account = DEMO_ACCOUNTS.find(({ email: known }) => known === email?.toLowerCase());
   return account?.role ?? null;

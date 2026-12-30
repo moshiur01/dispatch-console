@@ -22,7 +22,6 @@ const toAuthUser = (user: User | null): AuthUser | null => {
   return user?.email && role ? { uid: user.uid, email: user.email, role } : null;
 };
 
-/** Throws an Error whose message can be shown to the user. */
 export const login = async (email: string, password: string) => {
   if (!auth) throw new Error('Firebase is not configured.');
 
@@ -44,7 +43,6 @@ export const logout = async () => {
   if (auth) await signOut(auth);
 };
 
-/** Calls back once with the restored session, then on every login and logout. */
 export const watchAuth = (onChange: (user: AuthUser | null) => void) => {
   if (!auth) {
     onChange(null);
