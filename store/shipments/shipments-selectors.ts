@@ -1,0 +1,29 @@
+import { createSelector } from '@reduxjs/toolkit';
+import type { RootState } from '@/store';
+import { shipmentsAdapter } from './shipments-slice';
+
+export const { selectAll: selectAllShipments, selectById: selectShipmentById } =
+  shipmentsAdapter.getSelectors((state: RootState) => state.shipments);
+
+export const selectSeedStatus = (state: RootState) => state.shipments.seedStatus;
+export const selectSeedError = (state: RootState) => state.shipments.seedError;
+
+export const selectUnassignedShipments = createSelector([selectAllShipments], (shipments) =>
+  shipments.filter((shipment) => shipment.assignedDriverId === null)
+);
+
+export const selectDriverRoute = createSelector(
+  [selectAllShipments, (_state: RootState, driverId: string) => driverId],
+  (shipments, driverId) =>
+    shipments
+      .filter((shipment) => shipment.assignedDriverId === driverId)
+      .sort((a, b) => a.routeOrder - b.routeOrder)
+);
+
+export const selectDriverKpis = createSelector([selectDriverRoute], (route) => ({
+  assignedStops: route.length,
+  completedDeliveries: route.filter((shipment) => shipment.status === 'Delivered').length,
+  remainingCod: route
+    .filter((shipment) => shipment.status === 'Out for Delivery')
+    .reduce((total, shipment) => total + shipment.codAmount, 0),
+}));

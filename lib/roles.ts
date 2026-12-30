@@ -1,0 +1,13 @@
+import { DEMO_ACCOUNTS } from '@/data/demo-accounts';
+import type { UserRole } from '@/interface';
+
+export const HOME_BY_ROLE: Record<UserRole, string> = {
+  admin: '/admin',
+  user: '/workspace',
+};
+
+/** Returns null for a Firebase account that has no role in this app. */
+export function getRole(email: string | null): UserRole | null {
+  const account = DEMO_ACCOUNTS.find(({ email: known }) => known === email?.toLowerCase());
+  return account?.role ?? null;
+}
