@@ -2,7 +2,7 @@
 
 A last-mile delivery console with two roles. The dispatch manager assigns parcels and sets priorities. The driver orders the route, checks each parcel and records the result.
 
-Live preview: `ADD_LIVE_URL`
+Live preview: https://dispatch-console-ruby.vercel.app
 
 ## Demo accounts
 
